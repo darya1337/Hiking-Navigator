@@ -1,0 +1,3307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Походный навигатор - Открой для себя природу</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Стили остаются без изменений - они уже рабочие */
+        /* Основные стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        
+        header {
+            background-color: #2c5530;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .menu-item {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .menu-item:hover {
+            color: #c1e1c1;
+        }
+        
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        .bar {
+            height: 3px;
+            width: 25px;
+            background-color: white;
+            margin: 3px 0;
+            transition: 0.4s;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        section {
+            margin-bottom: 4rem;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        h1, h2, h3 {
+            color: #2c5530;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            border-bottom: 3px solid #c1e1c1;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+        }
+        
+        .hero {
+            text-align: center;
+            background: linear-gradient(rgba(44, 85, 48, 0.9), rgba(44, 85, 48, 0.7)), url('https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 2rem;
+            border-radius: 10px;
+        }
+        
+        .hero h1 {
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #4a7c59;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #2c5530;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gear-list, .hike-types, .knots-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .gear-item, .hike-type, .knot-item {
+            padding: 1.5rem;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #eaeaea;
+            position: relative;
+        }
+        
+        .gear-item:hover, .hike-type:hover, .knot-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gear-item i {
+            font-size: 2.5rem;
+            color: #4a7c59;
+            margin-bottom: 1rem;
+        }
+        
+        .knot-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        
+        textarea {
+            resize: vertical;
+        }
+        
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .checkbox-label input {
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        .form-message {
+            margin-top: 1rem;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .form-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .form-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .loading-spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        footer {
+            background-color: #2c5530;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .footer-links {
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-links a {
+            color: white;
+            margin: 0 1rem;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .social-icons {
+            margin-top: 1.5rem;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 0.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: #c1e1c1;
+        }
+        
+        /* Модальное окно для снаряжения и походов */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            transform: translateY(-50px);
+            transition: transform 0.3s;
+        }
+        
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #333;
+        }
+        
+        .info-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .info-item {
+            padding: 1.5rem;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        
+        .info-item h4 {
+            color: #4a7c59;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #c1e1c1;
+        }
+        
+        .info-item ul {
+            list-style-type: none;
+        }
+        
+        .info-item li {
+            padding: 0.3rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .info-item li:before {
+            content: "•";
+            color: #4a7c59;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .gear-item.clickable, .hike-type.clickable {
+            cursor: pointer;
+        }
+        
+        .gear-item.clickable:after, .hike-type.clickable:after {
+            content: "ℹ️";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .tips-box {
+            background-color: #e8f4ea;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            border-left: 4px solid #4a7c59;
+        }
+        
+        .tips-box h4 {
+            color: #2c5530;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Стили для разделов в модальных окнах походов */
+        .hike-detail-section {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .hike-detail-section:last-child {
+            border-bottom: none;
+        }
+        
+        .difficulty-level {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .difficulty-easy {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .difficulty-medium {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .difficulty-hard {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .difficulty-extreme {
+            background-color: #cce5ff;
+            color: #004085;
+        }
+        
+        .season-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .season-tag {
+            padding: 5px 10px;
+            background-color: #e8f4ea;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Стили для теста и списка снаряжения */
+        .quiz-section, .group-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f4ea 100%);
+            border: 2px solid #4a7c59;
+        }
+        
+        .quiz-form, .group-form {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .quiz-step, .group-step {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .quiz-step.active, .group-step.active {
+            display: block;
+        }
+        
+        .quiz-options, .group-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .quiz-option, .group-option {
+            padding: 1.5rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quiz-option:hover, .group-option:hover {
+            border-color: #4a7c59;
+            background-color: #f0f7f2;
+        }
+        
+        .quiz-option.selected, .group-option.selected {
+            border-color: #2c5530;
+            background-color: #e8f4ea;
+        }
+        
+        .quiz-navigation, .group-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #ddd;
+        }
+        
+        .quiz-progress, .group-progress {
+            height: 5px;
+            background-color: #ddd;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+        
+        .quiz-progress-bar, .group-progress-bar {
+            height: 100%;
+            background-color: #4a7c59;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        .gear-checklist, .group-checklist {
+            max-height: 500px;
+            overflow-y: auto;
+            margin-top: 2rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1rem;
+            background-color: #f9f9f9;
+        }
+        
+        .checklist-category {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .checklist-category:last-child {
+            border-bottom: none;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 5px;
+            background-color: white;
+            border-radius: 5px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .checklist-item:hover {
+            background-color: #f0f7f2;
+        }
+        
+        .checklist-item input {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .checklist-item.checked {
+            background-color: #e8f4ea;
+            text-decoration: line-through;
+            color: #666;
+        }
+        
+        .checklist-item .item-name {
+            flex-grow: 1;
+            cursor: pointer;
+            padding: 5px 0;
+        }
+        
+        .checklist-item .item-info {
+            color: #4a7c59;
+            cursor: help;
+            margin-left: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .checklist-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #ddd;
+        }
+        
+        .checklist-summary {
+            background-color: #e8f4ea;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .checklist-stats {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c5530;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        /* Стили для дополнительных опций в тесте */
+        .quiz-advanced-options, .group-advanced-options {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        
+        .advanced-option {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .advanced-option input {
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        .advanced-option label {
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+        
+        /* Стили для подсказок при нажатии на названия */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            border-bottom: 1px dotted #4a7c59;
+        }
+        
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 300px;
+            background-color: #2c5530;
+            color: #fff;
+            text-align: left;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1001;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -150px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        .tooltip .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: #2c5530 transparent transparent transparent;
+        }
+        
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* Стили для группового теста */
+        .group-responsibility {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+        
+        .responsibility-name {
+            font-weight: 500;
+        }
+        
+        .responsibility-select {
+            width: 200px;
+        }
+        
+        .group-member {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+        
+        .member-name {
+            flex-grow: 1;
+            margin-right: 10px;
+        }
+        
+        .member-remove {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #2c5530;
+                padding: 1rem;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .gear-list, .hike-types, .knots-list {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
+            
+            .hero {
+                padding: 3rem 1rem;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+            
+            .info-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .quiz-options, .group-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .checklist-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .checklist-summary {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .checklist-stats {
+                justify-content: center;
+            }
+            
+            .tooltip .tooltip-text {
+                width: 250px;
+                margin-left: -125px;
+            }
+            
+            .group-responsibility {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .responsibility-select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="menu-toggle" id="mobile-menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+                <div class="nav-menu" id="nav-menu">
+                    <a class="menu-item" href="#main">Что такое походы</a>
+                    <a class="menu-item" href="#about">Снаряжение для похода</a>
+                    <a class="menu-item" href="#types">Виды походов</a>
+                    <a class="menu-item" href="#test">Планировщик снаряжения</a>
+                    <a class="menu-item" href="#group">Снаряжение для группы</a>
+                    <a class="menu-item" href="#knots">Узлы для походов</a>
+                    <a class="menu-item" href="#contact">Ваш комментарий</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <main>
+        <section class="hero" id="main">
+            <h1>Открой для себя мир походов</h1>
+            <p>Походы — это не просто путешествие на природу, это возможность отключиться от городской суеты, испытать себя и открыть новые горизонты.</p>
+            <a href="#types" class="btn">Узнать больше</a>
+        </section>
+        
+        <section id="about">
+            <h2>Снаряжение для похода</h2>
+            <p>Правильно подобранное снаряжение — залог комфортного и безопасного похода. Вот минимальный набор, который должен быть у каждого туриста:</p>
+            
+            <div class="gear-list">
+                <div class="gear-item clickable" id="backpack-item">
+                    <i class="fas fa-hiking"></i>
+                    <h3>Рюкзак</h3>
+                    <p>Вместительный и удобный рюкзак с системой поддержки спины (нажмите для подробностей)</p>
+                </div>
+                <div class="gear-item clickable" id="tent-item">
+                    <i class="fas fa-campground"></i>
+                    <h3>Палатка</h3>
+                    <p>Легкая и прочная палатка, соответствующая сезону похода (нажмите для подробностей)</p>
+                </div>
+                <div class="gear-item clickable" id="utensils-item">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Посуда, горелка и еда</h3>
+                    <p>Компактная посуда, газовая горелка и питание (нажмите для подробностей)</p>
+                </div>
+                <div class="gear-item clickable" id="clothing-item">
+                    <i class="fas fa-tshirt"></i>
+                    <h3>Одежда</h3>
+                    <p>Специальная туристическая одежда по системе слоев (нажмите для просмотра по сезонам)</p>
+                </div>
+                <div class="gear-item clickable" id="shoes-item">
+                    <i class="fas fa-shoe-prints"></i>
+                    <h3>Обувь</h3>
+                    <p>Прочные треккинговые ботинки с хорошим сцеплением (нажмите для подробностей)</p>
+                </div>
+                <div class="gear-item clickable" id="firstaid-item">
+                    <i class="fas fa-first-aid"></i>
+                    <h3>Аптечка</h3>
+                    <p>Компактная аптечка с основными медикаментами (нажмите для подробностей)</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="types">
+            <h2>Какие бывают походы</h2>
+            <p>Походы различаются по продолжительности, сложности маршрута и способу передвижения. Выберите тот, который подходит именно вам:</p>
+            
+            <div class="hike-types">
+                <div class="hike-type clickable" id="hiking-item">
+                    <h3>Пешие походы</h3>
+                    <p>Самый популярный вид туризма. Подходит как для новичков, так и для опытных туристов. (нажмите для подробностей)</p>
+                </div>
+                <div class="hike-type clickable" id="biking-item">
+                    <h3>Велосипедные походы</h3>
+                    <p>Идеальный вариант для тех, кто хочет преодолевать большие расстояния и наслаждаться скоростью. (нажмите для подробностей)</p>
+                </div>
+                <div class="hike-type clickable" id="water-item">
+                    <h3>Водные походы</h3>
+                    <p>Сплавы по рекам на байдарках, катамаранах или каяках. Незабываемые впечатления. (нажмите для подробностей)</p>
+                </div>
+                <div class="hike-type clickable" id="mountain-item">
+                    <h3>Горные походы</h3>
+                    <p>Для опытных туристов, готовых к серьезным физическим нагрузкам и высотным восхождениям. (нажмите для подробностей)</p>
+                </div>
+                <div class="hike-type clickable" id="skiing-item">
+                    <h3>Лыжные походы</h3>
+                    <p>Зимний вариант активного отдыха. Особый шарм заснеженных пейзажей. (нажмите для подробностей)</p>
+                </div>
+                <div class="hike-type clickable" id="combined-item">
+                    <h3>Комбинированные походы</h3>
+                    <p>Сочетание разных видов передвижения в одном маршруте. Например, часть пути пешком, часть — на велосипеде. (нажмите для подробностей)</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="test" class="quiz-section">
+            <h2>Планировщик снаряжения для похода</h2>
+            <p>Ответьте на несколько вопросов, и мы составим для вас персональный список снаряжения, который можно отмечать по мере сборов!</p>
+            
+            <div class="quiz-progress">
+                <div class="quiz-progress-bar" id="progressBar"></div>
+            </div>
+            
+            <form class="quiz-form" id="gearQuiz">
+                <!-- Шаг 1: Тип похода -->
+                <div class="quiz-step active" id="step1">
+                    <h3>1. Какой поход вы планируете?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="hiking">
+                            <i class="fas fa-hiking" style="font-size: 2rem; margin-bottom: 10px; color: #4a7c59;"></i>
+                            <h4>Пеший поход</h4>
+                            <p>Передвижение пешком с рюкзаком</p>
+                        </div>
+                        <div class="quiz-option" data-value="biking">
+                            <i class="fas fa-bicycle" style="font-size: 2rem; margin-bottom: 10px; color: #4a7c59;"></i>
+                            <h4>Велосипедный</h4>
+                            <p>На велосипеде по разной местности</p>
+                        </div>
+                        <div class="quiz-option" data-value="water">
+                            <i class="fas fa-water" style="font-size: 2rem; margin-bottom: 10px; color: #4a7c59;"></i>
+                            <h4>Водный</h4>
+                            <p>Сплав по реке на байдарке/каяке</p>
+                        </div>
+                        <div class="quiz-option" data-value="mountain">
+                            <i class="fas fa-mountain" style="font-size: 2rem; margin-bottom: 10px; color: #4a7c59;"></i>
+                            <h4>Горный</h4>
+                            <p>Восхождения, перевалы, высота</p>
+                        </div>
+                        <div class="quiz-option" data-value="skiing">
+                            <i class="fas fa-skiing" style="font-size: 2rem; margin-bottom: 10px; color: #4a7c59;"></i>
+                            <h4>Лыжный</h4>
+                            <p>Зимний поход на лыжах</p>
+                        </div>
+                        <div class="quiz-option" data-value="combined">
+                            <i class="fas fa-random" style="font-size: 2rem; margin-bottom: 10px; color: #4a7c59;"></i>
+                            <h4>Комбинированный</h4>
+                            <p>Несколько видов передвижения</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Дополнительные опции для шага 1 -->
+                    <div class="quiz-advanced-options">
+                        <h4>Дополнительные параметры:</h4>
+                        <div class="advanced-option">
+                            <input type="checkbox" id="withChildren" name="withChildren">
+                            <label for="withChildren">С детьми</label>
+                        </div>
+                        <div class="advanced-option">
+                            <input type="checkbox" id="withDog" name="withDog">
+                            <label for="withDog">С собакой</label>
+                        </div>
+                        <div class="advanced-option">
+                            <input type="checkbox" id="firstAidExtended" name="firstAidExtended">
+                            <label for="firstAidExtended">Расширенная аптечка</label>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-navigation">
+                        <button type="button" class="btn" id="nextStep1">Далее →</button>
+                    </div>
+                </div>
+                
+                <!-- Шаг 2: Продолжительность -->
+                <div class="quiz-step" id="step2">
+                    <h3>2. На сколько дней планируется поход?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="1">
+                            <h4>1 день</h4>
+                            <p>Без ночевки</p>
+                        </div>
+                        <div class="quiz-option" data-value="2-3">
+                            <h4>2-3 дня</h4>
+                            <p>Выходные</p>
+                        </div>
+                        <div class="quiz-option" data-value="4-7">
+                            <h4>4-7 дней</h4>
+                            <p>Недельный поход</p>
+                        </div>
+                        <div class="quiz-option" data-value="8-14">
+                            <h4>8-14 дней</h4>
+                            <p>Длительный поход</p>
+                        </div>
+                        <div class="quiz-option" data-value="15+">
+                            <h4>15+ дней</h4>
+                            <p>Экспедиция</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Дополнительные опции для шага 2 -->
+                    <div class="quiz-advanced-options">
+                        <h4>Уровень комфорта:</h4>
+                        <div class="advanced-option">
+                            <input type="radio" id="comfortMinimal" name="comfortLevel" value="minimal" checked>
+                            <label for="comfortMinimal">Минимальный (только необходимое)</label>
+                        </div>
+                        <div class="advanced-option">
+                            <input type="radio" id="comfortStandard" name="comfortLevel" value="standard">
+                            <label for="comfortStandard">Стандартный (базовый комфорт)</label>
+                        </div>
+                        <div class="advanced-option">
+                            <input type="radio" id="comfortHigh" name="comfortLevel" value="high">
+                            <label for="comfortHigh">Высокий (максимум комфорта)</label>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-navigation">
+                        <button type="button" class="btn" id="prevStep2">← Назад</button>
+                        <button type="button" class="btn" id="nextStep2">Далее →</button>
+                    </div>
+                </div>
+                
+                <!-- Шаг 3: Время года -->
+                <div class="quiz-step" id="step3">
+                    <h3>3. В какое время года?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="spring">
+                            <h4>Весна</h4>
+                            <p>Март - Май</p>
+                        </div>
+                        <div class="quiz-option" data-value="summer">
+                            <h4>Лето</h4>
+                            <p>Июнь - Август</p>
+                        </div>
+                        <div class="quiz-option" data-value="autumn">
+                            <h4>Осень</h4>
+                            <p>Сентябрь - Ноябрь</p>
+                        </div>
+                        <div class="quiz-option" data-value="winter">
+                            <h4>Зима</h4>
+                            <p>Декабрь - Февраль</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Дополнительные опции для шага 3 -->
+                    <div class="quiz-advanced-options">
+                        <h4>Погодные условия:</h4>
+                        <div class="advanced-option">
+                            <input type="checkbox" id="weatherRain" name="weatherRain">
+                            <label for="weatherRain">Ожидается дождь</label>
+                        </div>
+                        <div class="advanced-option">
+                            <input type="checkbox" id="weatherCold" name="weatherCold">
+                            <label for="weatherCold">Холодная погода</label>
+                        </div>
+                        <div class="advanced-option">
+                            <input type="checkbox" id="weatherHot" name="weatherHot">
+                            <label for="weatherHot">Жаркая погода</label>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-navigation">
+                        <button type="button" class="btn" id="prevStep3">← Назад</button>
+                        <button type="button" class="btn" id="nextStep3">Сгенерировать список →</button>
+                    </div>
+                </div>
+                
+                <!-- Шаг 4: Результат - список снаряжения -->
+                <div class="quiz-step" id="step4">
+                    <h3>Ваш персональный список снаряжения</h3>
+                    <div id="quizResult">
+                        <p>На основе ваших ответов мы подготовили список необходимого снаряжения. Отмечайте галочками то, что уже собрали!</p>
+                        
+                        <div class="checklist-summary">
+                            <div>
+                                <h4 id="hikeTitle">Пеший поход на 2-3 дня весной</h4>
+                                <p id="hikeDescription">Тип: Пеший поход | Длительность: 2-3 дня | Сезон: Весна</p>
+                            </div>
+                            <div class="checklist-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value" id="totalItems">0</div>
+                                    <div class="stat-label">Всего</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="packedItems">0</div>
+                                    <div class="stat-label">Собрано</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="percentPacked">0%</div>
+                                    <div class="stat-label">Готовность</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="gear-checklist" id="gearChecklist">
+                            <!-- Список снаряжения будет сгенерирован здесь -->
+                        </div>
+                        
+                        <div class="checklist-actions">
+                            <button type="button" class="btn" id="printList">
+                                <i class="fas fa-print"></i> Распечатать список
+                            </button>
+                            <button type="button" class="btn" id="resetQuiz">
+                                <i class="fas fa-redo"></i> Пройти заново
+                            </button>
+                            <button type="button" class="btn" id="saveList">
+                                <i class="fas fa-save"></i> Сохранить прогресс
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </section>
+        
+        <section id="group" class="group-section">
+            <h2>Планировщик снаряжения для группы</h2>
+            <p>Создайте список общего снаряжения для всей группы и распределите ответственность между участниками!</p>
+            
+            <div class="group-progress">
+                <div class="group-progress-bar" id="groupProgressBar"></div>
+            </div>
+            
+            <form class="group-form" id="groupGearQuiz">
+                <!-- Шаг 1: Параметры группы -->
+                <div class="group-step active" id="groupStep1">
+                    <h3>1. Параметры группы и похода</h3>
+                    
+                    <div class="form-group">
+                        <label for="groupSize">Количество участников</label>
+                        <select id="groupSize" name="groupSize">
+                            <option value="2">2 человека</option>
+                            <option value="3">3 человека</option>
+                            <option value="4" selected>4 человека</option>
+                            <option value="5">5 человек</option>
+                            <option value="6">6 человек</option>
+                            <option value="7">7 человек</option>
+                            <option value="8">8 человек</option>
+                            <option value="9">9 человек</option>
+                            <option value="10">10 человек</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="groupDuration">Продолжительность похода</label>
+                        <select id="groupDuration" name="groupDuration">
+                            <option value="2-3">2-3 дня (выходные)</option>
+                            <option value="4-7" selected>4-7 дней (недельный)</option>
+                            <option value="8-14">8-14 дней (длительный)</option>
+                            <option value="15+">15+ дней (экспедиция)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="groupSeason">Сезон</label>
+                        <select id="groupSeason" name="groupSeason">
+                            <option value="spring">Весна</option>
+                            <option value="summer" selected>Лето</option>
+                            <option value="autumn">Осень</option>
+                            <option value="winter">Зима</option>
+                        </select>
+                    </div>
+                    
+                    <div class="group-advanced-options">
+                        <h4>Особенности группы:</h4>
+                        <div class="advanced-option">
+                            <input type="checkbox" id="groupWithChildren" name="groupWithChildren">
+                            <label for="groupWithChildren">В группе есть дети</label>
+                        </div>
+                        <div class="advanced-option">
+                            <input type="checkbox" id="groupWithBeginners" name="groupWithBeginners">
+                            <label for="groupWithBeginners">Есть новички в группе</label>
+                        </div>
+                        <div class="advanced-option">
+                            <input type="checkbox" id="groupWithMedical" name="groupWithMedical">
+                            <label for="groupWithMedical">Есть участники с медицинскими особенностями</label>
+                        </div>
+                    </div>
+                    
+                    <div class="group-navigation">
+                        <button type="button" class="btn" id="nextGroupStep1">Далее →</button>
+                    </div>
+                </div>
+                
+                <!-- Шаг 2: Участники группы -->
+                <div class="group-step" id="groupStep2">
+                    <h3>2. Участники группы</h3>
+                    <p>Добавьте имена участников (можно добавить позже)</p>
+                    
+                    <div id="groupMembers">
+                        <div class="group-member">
+                            <input type="text" class="member-name" placeholder="Имя участника" value="Алексей">
+                            <button type="button" class="member-remove">Удалить</button>
+                        </div>
+                        <div class="group-member">
+                            <input type="text" class="member-name" placeholder="Имя участника" value="Мария">
+                            <button type="button" class="member-remove">Удалить</button>
+                        </div>
+                        <div class="group-member">
+                            <input type="text" class="member-name" placeholder="Имя участника" value="Дмитрий">
+                            <button type="button" class="member-remove">Удалить</button>
+                        </div>
+                        <div class="group-member">
+                            <input type="text" class="member-name" placeholder="Имя участника" value="Елена">
+                            <button type="button" class="member-remove">Удалить</button>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn" id="addMember" style="margin-top: 1rem;">
+                        <i class="fas fa-user-plus"></i> Добавить участника
+                    </button>
+                    
+                    <div class="group-navigation">
+                        <button type="button" class="btn" id="prevGroupStep2">← Назад</button>
+                        <button type="button" class="btn" id="nextGroupStep2">Далее →</button>
+                    </div>
+                </div>
+                
+                <!-- Шаг 3: Распределение ответственности -->
+                <div class="group-step" id="groupStep3">
+                    <h3>3. Распределение общего снаряжения</h3>
+                    <p>Распределите ответственность за общее снаряжение между участниками:</p>
+                    
+                    <div id="groupResponsibilities">
+                        <!-- Ответственности будут добавлены динамически -->
+                    </div>
+                    
+                    <div class="group-navigation">
+                        <button type="button" class="btn" id="prevGroupStep3">← Назад</button>
+                        <button type="button" class="btn" id="nextGroupStep3">Создать план →</button>
+                    </div>
+                </div>
+                
+                <!-- Шаг 4: Результат - групповой план -->
+                <div class="group-step" id="groupStep4">
+                    <h3>План снаряжения для группы</h3>
+                    <div id="groupResult">
+                        <p>План общего снаряжения и распределение ответственности между участниками:</p>
+                        
+                        <div class="checklist-summary">
+                            <div>
+                                <h4 id="groupTitle">Поход для 4 человек на 4-7 дней летом</h4>
+                                <p id="groupDescription">Участники: Алексей, Мария, Дмитрий, Елена</p>
+                            </div>
+                            <div class="checklist-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value" id="groupTotalItems">0</div>
+                                    <div class="stat-label">Всего</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="groupAssignedItems">0</div>
+                                    <div class="stat-label">Распределено</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" id="groupPercentAssigned">0%</div>
+                                    <div class="stat-label">Готовность</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="checklist-summary" style="background-color: #e0f2fe; margin-top: 1rem;">
+                            <div>
+                                <h4>Распределение ответственности</h4>
+                                <p>Каждый участник отвечает за свои предметы</p>
+                            </div>
+                        </div>
+                        
+                        <div class="gear-checklist" id="groupChecklist">
+                            <!-- Групповой список снаряжения будет сгенерирован здесь -->
+                        </div>
+                        
+                        <div class="checklist-actions">
+                            <button type="button" class="btn" id="printGroupList">
+                                <i class="fas fa-print"></i> Распечатать план
+                            </button>
+                            <button type="button" class="btn" id="shareGroupList">
+                                <i class="fas fa-share-alt"></i> Поделиться с группой
+                            </button>
+                            <button type="button" class="btn" id="resetGroupQuiz">
+                                <i class="fas fa-redo"></i> Создать новый план
+                            </button>
+                        </div>
+                        
+                        <div class="tips-box">
+                            <h4>Рекомендации для группы:</h4>
+                            <p>1. Проведите собрание перед походом для проверки снаряжения.</p>
+                            <p>2. Создайте общий чат в Telegram для оперативной связи.</p>
+                            <p>3. Распределите вес равномерно между участниками.</p>
+                            <p>4. Назначьте ответственного за навигацию и связь.</p>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </section>
+        
+        <section id="knots">
+            <h2>Узлы для походов</h2>
+            <p>Умение вязать узлы — важный навык для любого туриста. Вот основные узлы, которые пригодятся в походе:</p>
+            
+            <div class="knots-list">
+                <div class="knot-item">
+                    <img src="https://avatars.mds.yandex.net/i?id=6097491a484f6ee984e55ab20fec1d02dda7e78b-5278064-images-thumbs&n=13" alt="Прямой узел" class="knot-image" loading="lazy">
+                    <h3 class="tooltip">Прямой узел<span class="tooltip-text">Используется для связывания двух веревок одинакового диаметра. Простой и надежный узел для многих ситуаций. Не рекомендуется для критически важных соединений.</span></h3>
+                    <p>Используется для связывания двух веревок одинакового диаметра. Простой и надежный узел для многих ситуаций.</p>
+                </div>
+                <div class="knot-item">
+                    <img src="https://avatars.mds.yandex.net/i?id=3fd4b18cf09ad3a15661a46232e0dad87e5bb312-10125837-images-thumbs&n=13" alt="Восьмерка" class="knot-image" loading="lazy">
+                    <h3 class="tooltip">Восьмерка<span class="tooltip-text">Один из самых надежных узлов, используется в альпинизме для создания стопора и крепления страховки. Легко развязывается после нагрузки.</span></h3>
+                    <p>Один из самых надежных узлов, используется в альпинизме для создания стопора и крепления страховки.</p>
+                </div>
+                <div class="knot-item">
+                    <img src="https://avatars.mds.yandex.net/i?id=57b55837c45c83289f0644ab0dda76072f9d7877-4351964-images-thumbs&n=13" alt="Булинь" class="knot-image" loading="lazy">
+                    <h3 class="tooltip">Булинь<span class="tooltip-text">Универсальный узел для создания незатягивающейся петли. Незаменим при установке палатки и навеса. Также известен как "королевский узел".</span></h3>
+                    <p>Универсальный узел для создания незатягивающейся петли. Незаменим при установке палатки и навеса.</p>
+                </div>
+                <div class="knot-item">
+                    <img src="https://avatars.mds.yandex.net/i?id=244eb05810022800e78ada620eac36e62dc38587-12319474-images-thumbs&n=13" alt="Штык" class="knot-image" loading="lazy">
+                    <h3 class="tooltip">Штык<span class="tooltip-text">Простой и надежный узел для крепления веревки к деревьям, кольям и другим объектам. Особенно полезен для натяжения тента или палатки.</span></h3>
+                    <p>Простой и надежный узел для крепления веревки к деревьям, кольям и другим объектам.</p>
+                </div>
+                <div class="knot-item">
+                    <img src="https://avatars.mds.yandex.net/i?id=85d97339f1d73f202b9b6cdca602dcd76f1edf0b-16236871-images-thumbs&n=13" alt="Схватывающий узел" class="knot-image" loading="lazy">
+                    <h3 class="tooltip">Схватывающий узел<span class="tooltip-text">Используется в альпинизме для самостраховки и передвижения по веревке. Затягивается под нагрузкой и ослабляется при снятии нагрузки.</span></h3>
+                    <p>Используется в альпинизме для самостраховки и передвижения по веревке. Затягивается под нагрузкой.</p>
+                </div>
+                <div class="knot-item">
+                    <img src="https://avatars.mds.yandex.net/i?id=80b6603edcf52fcf6f78e11534e608a7843706a5-5877629-images-thumbs&n=13" alt="Ткацкий узел" class="knot-image" loading="lazy">
+                    <h3 class="tooltip">Ткацкий узел<span class="tooltip-text">Подходит для связывания веревок разного диаметра. Надежен и легко развязывается после нагрузки. Идеален для временных соединений.</span></h3>
+                    <p>Подходит для связывания веревок разного диаметра. Надежен и легко развязывается после нагрузки.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact">
+            <h2>Расскажите о вашем опыте</h2>
+            <p>Поделитесь своими впечатлениями от походов или задайте вопросы. Мы всегда рады общению с единомышленниками!</p>
+            
+            <form id="commentForm">
+                <div class="form-group">
+                    <label for="name">Ваше имя *</label>
+                    <input id="name" name="name" type="text" placeholder="Анна" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">Возраст</label>
+                    <input id="age" name="age" type="number" placeholder="16" min="10" max="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Почта *</label>
+                    <input id="email" name="email" type="email" placeholder="example@mail.ru" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Ваш комментарий или вопрос *</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Расскажите о вашем опыте в походах..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="newsletter" checked>
+                        <span class="checkmark"></span>
+                        Хочу получать новости о походах
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn" id="submitBtn">
+                    <span class="btn-text">Отправить в Telegram</span>
+                    <div class="loading-spinner" style="display: none;"></div>
+                </button>
+                
+                <div id="formMessage" class="form-message"></div>
+            </form>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="tel:+79771999999">+7 (977) 199-99-99</a>
+                <a href="mailto:example@bk.ru">example@bk.ru</a>
+            </div>
+            <p>© 2025 Походный навигатор. Все права защищены.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-vk"></i></a>
+                <a href="#"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальные окна для снаряжения и походов -->
+    <div class="modal-overlay" id="infoModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Telegram бот данные (для демонстрации - в реальном приложении должны быть на сервере)
+        const TELEGRAM_BOT_TOKEN = '8399479145:AAHFHp94iKLTm4uVcNNyZZVa7-hG5D_xpOE';
+        const TELEGRAM_CHAT_ID = ' 6267668698';
+        
+        // Данные для модальных окон - СНАРЯЖЕНИЕ
+        const gearData = {
+            backpack: {
+                title: "Выбор рюкзака для похода",
+                content: `
+                    <h2>Выбор рюкзака для похода</h2>
+                    <p>Правильно подобранный рюкзак — основа комфортного похода. Вот ключевые моменты, на которые стоит обратить внимание:</p>
+                    
+                    <div class="info-list">
+                        <div class="info-item">
+                            <h4>Объем рюкзака</h4>
+                            <ul>
+                                <li><strong>1-3 дня:</strong> 30-50 литров</li>
+                                <li><strong>3-7 дней:</strong> 50-70 литров</li>
+                                <li><strong>7+ дней:</strong> 70-100+ литров</li>
+                                <li><strong>Зимние походы:</strong> +10-20 литров к стандартному объему</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4>Конструкция</h4>
+                            <ul>
+                                <li><strong>Каркас:</strong> Внешний или внутренний для распределения веса</li>
+                                <li><strong>Спинная система:</strong> Анатомическая, с вентиляцией</li>
+                                <li><strong>Лямки:</strong> Широкие, мягкие, регулируемые</li>
+                                <li><strong>Поясной ремень:</strong> Широкий, переносит вес на бедра</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4>Материалы</h4>
+                            <ul>
+                                <li><strong>Нейлон:</strong> Прочный, водостойкий</li>
+                                <li><strong>Кордура:</strong> Сверхпрочный, износостойкий</li>
+                                <li><strong>Полиэстер:</strong> Быстро сохнет</li>
+                                <li><strong>ПВХ-покрытие:</strong> Водонепроницаемость</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4>Дополнительные функции</h4>
+                            <ul>
+                                <li>Водонепроницаемый чехол</li>
+                                <li>Система гидрации (отделение для воды)</li>
+                                <li>Наружные крепления для снаряжения</li>
+                                <li>Отделение для мокрых вещей</li>
+                                <li>Съемные разделители внутри</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="tips-box">
+                        <h4>Полезные советы:</h4>
+                        <p>1. Обязательно примерьте рюкзак перед покупкой, положив в него груз 5-10 кг.</p>
+                        <p>2. Регулируйте рюкзак под себя: 70% веса должно приходиться на бедра.</p>
+                        <p>3. Тяжелые вещи располагайте ближе к спине и в верхней части рюкзака.</p>
+                        <p>4. Для тренировок используйте рюкзак меньшего объема с грузом.</p>
+                    </div>
+                `
+            },
+            
+            tent: {
+                title: "Выбор палатки для похода",
+                content: `
+                    <h2>Выбор палатки для похода</h2>
+                    <p>Палатка — ваш дом в походе. Важно выбрать модель, соответствующую условиям использования.</p>
+                    
+                    <div class="info-list">
+                        <div class="info-item">
+                            <h4>Типы палаток</h4>
+                            <ul>
+                                <li><strong>Кемпинговые:</strong> Просторные, тяжелые, для автотуризма</li>
+                                <li><strong>Трекинговые:</strong> Легкие, компактные, для пеших походов</li>
+                                <li><strong>Экспедиционные:</strong> Прочные, для экстремальных условий</li>
+                                <li><strong>Туннельные:</strong> Устойчивые к ветру, для горных походов</li>
+                                <li><strong>Геодезические:</strong> Максимально устойчивые, для снега и ветра</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4>Характеристики</h4>
+                            <ul>
+                                <li><strong>Водостойкость:</strong> Дно от 5000 мм, тент от 3000 мм</li>
+                                <li><strong>Вес:</strong> 1.5-3 кг на человека</li>
+                                <li><strong>Сезонность:</strong> 3-сезонные (весна-осень), 4-сезонные (зима)</li>
+                                <li><strong>Каркас:</strong> Алюминий (легкий) или стеклопластик (дешевле)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4>Размер</h4>
+                            <ul>
+                                <li>На 1 человека: минимальный вес, тесно</li>
+                                <li>На 2 человека: оптимальный выбор для пар</li>
+                                <li>На 3-4 человека: для семьи или группы</li>
+                                <li>Учитывайте место для рюкзаков</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4>Дополнительные опции</h4>
+                            <ul>
+                                <li>Вентиляционные окны (против конденсата)</li>
+                                <li>Тамбур для хранения снаряжения</li>
+                                <li>Карманы внутри для мелочей</li>
+                                <li>Система быстрой сборки</li>
+                                <li>Ремкомплект в комплекте</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="tips-box">
+                        <h4>Полезные советы:</h4>
+                        <p>1. Всегда используйте подстилку под палатку для защиты дна.</p>
+                        <p>2. Правильно ориентируйте палатку относительно ветра (вход с подветренной стороны).</p>
+                        <p>3. Храните палатку сухой и чистой, регулярно проветривайте.</p>
+                        <p>4. Перед походом проверьте комплектность и потренируйтесь в сборке.</p>
+                    </div>
+                `
+            },
+            
+            utensils: {
+                title: "Посуда, горелка и питание",
+                content: `
+                    <h2>Посуда, горелка и питание в походе</h2>
+                    <p>Организация питания — важная часть похода. Вот что нужно знать о посуде, горелках и нормах питания.</p>
+                    
+                    <div class="info-list">
+                        <div class="info-item">
+                            <h4>Посуда для похода</h4>
+                            <ul>
+                                <li><strong>Котелок:</strong> 1-2 литра на человека, алюминий или титан</li>
+                                <li><strong>Миска/тарелка:</strong> Пластиковая или металлическая</li>
+                                <li><strong>Кружка:</strong> Нержавеющая сталь с теплоизоляцией</li>
+                                <li><strong>Приборы:</strong> Вилка-ложка (спорк), складной нож</li>
+                                <li><strong>Губка и моющее:</strong> Для мытья посуды</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4>Горелки</h4>
+                            <ul>
+                                <li><strong>Газовая:</strong> Универсальная, простая в использовании</li>
+                                <li><strong>Бензиновая:</strong> Мощная, работает в мороз</li>
+                                <li><strong>Спиртовая:</strong> Легкая, тихая, но маломощная</li>
+                                <li><strong>Мультитопливная:</strong> Работает на разном топливе</li>
+                                <li><strong>Складная печь:</strong> Экономичная, на дровах</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4>Питание на человека в день</h4>
+                            <ul>
+                                <li><strong>Завтрак:</strong> Каша/мюсли (80-100г сухого) + чай</li>
+                                <li><strong>Обед:</strong> Снеки (орехи, сухофрукты - 50г) + шоколад</li>
+                                <li><strong>Ужин:</strong> Суп/каша (100-120г) + тушенка/рыба конс.</li>
+                                <li><strong>Перекусы:</strong> Энергобатончики, гематоген</li>
+                                <li><strong>Общий вес:</strong> 500-800 г/сутки в зависимости от нагрузок</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4>Планирование питания</h4>
+                            <ul>
+                                <li>+1 день еды на непредвиденные обстоятельства</li>
+                                <li>Учитывать высоту (на высоте готовить дольше)</li>
+                                <li>Разнообразить меню для поддержания аппетита</li>
+                                <li>Упаковывать каждый прием пищи отдельно</li>
+                                <li>Взять специи (соль, перец, приправы)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="tips-box">
+                        <h4>Полезные советы:</h4>
+                        <p>1. Готовьте еду на всю группу в одном котле для экономии газа.</p>
+                        <p>2. Используйте ветрозащиту для горелки.</p>
+                        <p>3. Берите продукты, которые не требуют долгой готовки.</p>
+                        <p>4. Рассчитывайте 1 газовый баллон на 2-3 дня на человека.</p>
+                        <p>5. Не забудьте средства для розжига (спички/зажигалки в непромокаемой упаковке).</p>
+                    </div>
+                `
+            },
+            
+            clothing: {
+                title: "Одежда для походов по сезонам",
+                content: `
+                    <h2>Одежда для походов по сезонам</h2>
+                    <p>Правильно подобранная одежда — ключ к комфорту в любую погоду.</p>
+                    
+                    <div class="info-list">
+                        <div class="info-item">
+                            <h4>Весна</h4>
+                            <ul>
+                                <li>Ветрозащитная и водонепроницаемая куртка</li>
+                                <li>Флисовая кофта или свитер</li>
+                                <li>Термобелье (синтетическое или шерстяное)</li>
+                                <li>Брюки из быстросохнущей ткани</li>
+                                <li>Непромокаемые штаны (на случай дождя)</li>
+                                <li>Шапка и перчатки (вечером может быть прохладно)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4>Лето</h4>
+                            <ul>
+                                <li>Легкая футболка из синтетики или шерсти мериноса</li>
+                                <li>Шорты или легкие брюки</li>
+                                <li>Кепка или панама от солнца</li>
+                                <li>Дождевик или легкая ветровка</li>
+                                <li>Купальник/плавки (для водоемов)</li>
+                                <li>Буфф (многофункциональная бандана)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4>Осень</h4>
+                            <ul>
+                                <li>Утепленная ветрозащитная куртка</li>
+                                <li>Флисовый или пуховой жилет</li>
+                                <li>Термобелье средней плотности</li>
+                                <li>Утепленные брюки</li>
+                                <li>Непромокаемые штаны</li>
+                                <li>Теплая шапка и перчатки</li>
+                                <li>Термоноски</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4>Зима</h4>
+                            <ul>
+                                <li>Пуховая или синтетическая утепленная куртка</li>
+                                <li>Теплый флис или свитер</li>
+                                <li>Термобелье максимальной плотности</li>
+                                <li>Утепленные непромокаемые брюки</li>
+                                <li>Пуховые или флисовые штаны</li>
+                                <li>Теплая шапка, балаклава, шарф</li>
+                                <li>Термоноски и утепленные перчатки</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="tips-box">
+                        <h4>Общие рекомендации для всех сезонов:</h4>
+                        <p><strong>Система трех слоев:</strong> базовый (отводит влагу), средний (сохраняет тепло), внешний (защищает от ветра и дождя)</p>
+                        <p><strong>Материалы:</strong> избегайте хлопка (холодит при намокании), выбирайте синтетику или шерсть мериноса</p>
+                        <p><strong>Принцип многослойности:</strong> лучше несколько тонких слоев, чем один толстый</p>
+                        <p><strong>Запасная одежда:</strong> всегда берите дополнительный комплект на случай промокания</p>
+                    </div>
+                `
+            },
+            
+            shoes: {
+                title: "Обувь для походов",
+                content: `
+                    <h2>Обувь для походов</h2>
+                    <p>Хорошая обувь защитит ваши ноги и обеспечит комфорт на всем маршруте.</p>
+                    
+                    <div class="info-list">
+                        <div class="info-item">
+                            <h4>Типы походной обуви</h4>
+                            <ul>
+                                <li><strong>Треккинговые ботинки:</strong> Для средних нагрузок, поддержка голеностопа</li>
+                                <li><strong>Горные ботинки:</strong> Жесткая подошва, для сложных маршрутов</li>
+                                <li><strong>Подходные ботинки:</strong> Легкие, для подходов к началу маршрута</li>
+                                <li><strong>Трекинговые кроссовки:</strong> Для легких походов по тропам</li>
+                                <li><strong>Сандалии/кроксы:</strong> Для отдыха в лагере и переправ</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4>Критерии выбора</h4>
+                            <ul>
+                                <li><strong>Водонепроницаемость:</strong> Мембрана Gore-Tex или аналоги</li>
+                                <li><strong>Подошва:</strong> Vibram или аналоги, глубокий протектор</li>
+                                <li><strong>Материал верха:</strong> Кожа (прочная) или текстиль (дышащий)</li>
+                                <li><strong>Жесткость:</strong> Зависит от сложности маршрута</li>
+                                <li><strong>Вес:</strong> 400-800 г на ботинок</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4>Носки для походов</h4>
+                            <ul>
+                                <li><strong>Термоноски:</strong> Для холодной погоды, из шерсти мериноса</li>
+                                <li><strong>Трекинговые носки:</strong> Усиленные в ключевых местах</li>
+                                <li><strong>Носки для бега:</strong> Тонкие, для жаркой погоды</li>
+                                <li><strong>Компрессионные носки:</strong> Для восстановления после дня ходьбы</li>
+                                <li><strong>Запас:</strong> Минимум 2 пары на поход</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4>Уход за обувью</h4>
+                            <ul>
+                                <li>Промывайте и сушите после каждого похода</li>
+                                <li>Используйте пропитки для сохранения водонепроницаемости</li>
+                                <li>Храните в сухом проветриваемом месте</li>
+                                <li>Меняйте стельки по мере износа</li>
+                                <li>Регулярно проверяйте состояние швов и подошвы</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="tips-box">
+                        <h4>Полезные советы:</h4>
+                        <p>1. Разнашивайте новую обувь перед походом (минимум 20-30 км).</p>
+                        <p>2. Берите обувь на полразмера больше для учета отекания ног.</p>
+                        <p>3. Используйте специальные походные стельки для лучшей поддержки.</p>
+                        <p>4. На сложных маршрутах используйте гамаши для защиты от попадания мусора.</p>
+                        <p>5. Всегда имейте запасные шнурки в аптечке.</p>
+                    </div>
+                `
+            },
+            
+            firstaid: {
+                title: "Аптечка для похода",
+                content: `
+                    <h2>Аптечка для похода: личная и групповая</h2>
+                    <p>Аптечка — обязательный элемент снаряжения. Разделите средства на личные и групповые.</p>
+                    
+                    <div class="info-list">
+                        <div class="info-item">
+                            <h4>Личная аптечка (у каждого участника)</h4>
+                            <ul>
+                                <li><strong>Личные лекарства:</strong> То, что принимаете регулярно</li>
+                                <li><strong>Пластыри:</strong> Разных размеров, в том числе гидроколлоидные от мозолей</li>
+                                <li><strong>Обезболивающие:</strong> Ибупрофен, парацетамол</li>
+                                <li><strong>Антигистаминные:</strong> От аллергии и укусов</li>
+                                <li><strong>Средства личной гигиены:</strong> Влажные салфетки, антисептик для рук</li>
+                                <li><strong>Солнцезащитный крем и гигиеническая помада</strong></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4>Групповая аптечка (одна на группу)</h4>
+                            <ul>
+                                <li><strong>Перевязочные материалы:</strong> Бинты стерильные и нестерильные, марлевые салфетки</li>
+                                <li><strong>Жгут кровоостанавливающий:</strong> Каждому знать, как применять</li>
+                                <li><strong>Противовоспалительные мази:</strong> От растяжений и ушибов</li>
+                                <li><strong>Антибиотики широкого спектра</strong></li>
+                                <li><strong>Средства от отравления:</strong> Активированный уголь, смекта</li>
+                                <li><strong>Средства от простуды:</strong> Противокашлевые, от боли в горле</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4>Специальные средства</h4>
+                            <ul>
+                                <li><strong>Для горных походов:</strong> Диакарб от горной болезни</li>
+                                <li><strong>Для жаркого климата:</strong> Регидрон, средства от солнечных ожогов</li>
+                                <li><strong>Для зимних походов:</strong> Средства от обморожения</li>
+                                <li><strong>Инструменты:</strong> Ножницы, пинцет, термометр, одноразовые перчатки</li>
+                                <li><strong>Документация:</strong> Инструкции по оказанию первой помощи</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h4>Общие рекомендации</h4>
+                            <ul>
+                                <li>Проверяйте сроки годности перед каждым походом</li>
+                                <li>Упаковывайте в водонепроницаемый пакет или контейнер</li>
+                                <li>Распределите вес среди участников</li>
+                                <li>Храните в легкодоступном месте</li>
+                                <li>Проводите инструктаж по использованию</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="tips-box">
+                        <h4>Полезные советы:</h4>
+                        <p>1. Как минимум один человек в группе должен иметь подготовку по первой помощи.</p>
+                        <p>2. Берите лекарства с запасом на 2-3 дня сверх планируемого маршрута.</p>
+                        <p>3. Имейте план эвакуации и знайте ближайшие медпункты.</p>
+                        <p>4. Учитывайте особенности участников (аллергии, хронические болезни).</p>
+                        <p>5. После использования пополняйте аптечку.</p>
+                    </div>
+                `
+            }
+        };
+
+        // Данные для модальных окон - ТИПЫ ПОХОДОВ
+        const hikeData = {
+            hiking: {
+                title: "Пешие походы",
+                content: `
+                    <h2>Пешие походы</h2>
+                    <span class="difficulty-level difficulty-easy">Сложность: от легкой до средней</span>
+                    <div class="season-tags">
+                        <span class="season-tag">Весна</span>
+                        <span class="season-tag">Лето</span>
+                        <span class="season-tag">Осень</span>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Что это такое?</h4>
+                        <p>Пеший туризм — самый доступный и популярный вид активного отдыха на природе. Это передвижение по маршруту пешком с рюкзаком за плечами.</p>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Основные характеристики</h4>
+                        <ul>
+                            <li><strong>Сложность:</strong> От легких прогулок (5-10 км) до многодневных переходов (20-30 км в день)</li>
+                            <li><strong>Продолжительность:</strong> От одного дня до нескольких недель</li>
+                            <li><strong>Снаряжение:</strong> Базовый набор туриста: рюкзак, палатка, спальник, горелка</li>
+                            <li><strong>Физическая подготовка:</strong> Требуется минимальная подготовка для легких маршрутов</li>
+                            <li><strong>Навыки:</strong> Ориентирование на местности, основы первой помощи</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Виды пеших походов</h4>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <h5>Прогулочные</h5>
+                                <ul>
+                                    <li>5-15 км в день</li>
+                                    <li>Без ночевок или с одной ночевкой</li>
+                                    <li>По оборудованным тропам</li>
+                                    <li>Подходят для начинающих</li>
+                                </ul>
+                            </div>
+                            <div class="info-item">
+                                <h5>Трекинг</h5>
+                                <ul>
+                                    <li>15-25 км в день</li>
+                                    <li>Несколько дней/ночевок</li>
+                                    <li>По горным тропам</li>
+                                    <li>Требует опыта</li>
+                                </ul>
+                            </div>
+                            <div class="info-item">
+                                <h5>Хайкинг</h5>
+                                <ul>
+                                    <li>20-35 км в день</li>
+                                    <li>Длительные переходы</li>
+                                    <li>По сложному рельефу</li>
+                                    <li>Для опытных туристов</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Рекомендованные маршруты для начинающих</h4>
+                        <ul>
+                            <li><strong>Крым:</strong> Тропа Голицына, Большая Севастопольская тропа (отдельные участки)</li>
+                            <li><strong>Кавказ:</strong> Приэльбрусье, Домбай (легкие маршруты)</li>
+                            <li><strong>Алтай:</strong> Окрестности Телецкого озера</li>
+                            <li><strong>Карпаты:</strong> Маршруты в окрестностях Яремче</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tips-box">
+                        <h4>Советы для новичков:</h4>
+                        <p>1. Начинайте с однодневных походов без ночевки.</p>
+                        <p>2. Первый многодневный поход планируйте с опытным инструктором.</p>
+                        <p>3. Тщательно подбирайте обувь — это самое важное в пешем походе.</p>
+                        <p>4. Учитывайте погодные условия и сезонность маршрута.</p>
+                        <p>5. Всегда сообщайте кому-то о своем маршруте и предполагаемом времени возвращения.</p>
+                    </div>
+                `
+            },
+            
+            biking: {
+                title: "Велосипедные походы",
+                content: `
+                    <h2>Велосипедные походы</h2>
+                    <span class="difficulty-level difficulty-medium">Сложность: средняя</span>
+                    <div class="season-tags">
+                        <span class="season-tag">Весна</span>
+                        <span class="season-tag">Лето</span>
+                        <span class="season-tag">Осень</span>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Что это такое?</h4>
+                        <p>Велотуризм — вид туризма, в котором велосипед служит основным средством передвижения. Позволяет покрывать большие расстояния и исследовать обширные территории.</p>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Основные характеристики</h4>
+                        <ul>
+                            <li><strong>Дистанция:</strong> 40-100 км в день в зависимости от рельефа</li>
+                            <li><strong>Продолжительность:</strong> От выходных до нескольких недель</li>
+                            <li><strong>Снаряжение:</strong> Велосипед, ремонтный набор, велорюкзак или багажник</li>
+                            <li><strong>Физическая подготовка:</strong> Хорошая общая выносливость, тренированные ноги</li>
+                            <li><strong>Навыки:</strong> Ремонт велосипеда, техника езды по разному покрытию</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Типы велосипедов для походов</h4>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <h5>Туринговый велосипед</h5>
+                                <ul>
+                                    <li>Прочная рама</li>
+                                    <li>Крепления для багажника</li>
+                                    <li>Удобная посадка</li>
+                                    <li>Для асфальта и грунтовок</li>
+                                </ul>
+                            </div>
+                            <div class="info-item">
+                                <h5>Горный велосипед (MTB)</h5>
+                                <ul>
+                                    <li>Амортизационная вилка</li>
+                                    <li>Широкие покрышки</li>
+                                    <li>Проходимость по бездорожью</li>
+                                    <li>Для сложных маршрутов</li>
+                                </ul>
+                            </div>
+                            <div class="info-item">
+                                <h5>Гравийный велосипед</h5>
+                                <ul>
+                                    <li>Универсальность</li>
+                                    <li>Комфорт на длинных дистанциях</li>
+                                    <li>Для смешанных покрытий</li>
+                                    <li>Современный выбор</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Особенности снаряжения</h4>
+                        <ul>
+                            <li><strong>Багажная система:</strong> Задний багажник, велорюкзак, передние сумки</li>
+                            <li><strong>Ремонтный набор:</strong> Запасные камеры, набор для ремонта камер, шестигранники</li>
+                            <li><strong>Защита:</strong> Шлем, перчатки, очки, наколенники (для сложных маршрутов)</li>
+                            <li><strong>Навигация:</strong> GPS-трекер, держатель для телефона, карты</li>
+                            <li><strong>Освещение:</strong> Фары и задние фонари для движения в темное время</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tips-box">
+                        <h4>Советы для велотуристов:</h4>
+                        <p>1. Начинайте с коротких маршрутов по знакомой местности.</p>
+                        <p>2. Освойте базовый ремонт велосипеда (замена камеры, регулировка тормозов).</p>
+                        <p>3. Правильно распределяйте груз на велосипеде (60% веса сзади, 40% спереди).</p>
+                        <p>4. Планируйте дневной пробег с учетом рельефа (в горах дистанция уменьшается вдвое).</p>
+                        <p>5. Регулярно проводите техобслуживание велосипеда во время похода.</p>
+                    </div>
+                `
+            },
+            
+            water: {
+                title: "Водные походы",
+                content: `
+                    <h2>Водные походы</h2>
+                    <span class="difficulty-level difficulty-hard">Сложность: высокая</span>
+                    <div class="season-tags">
+                        <span class="season-tag">Лето</span>
+                        <span class="season-tag">Ранняя осень</span>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Что это такое?</h4>
+                        <p>Водный туризм — сплавы по рекам, озерам и другим водоемам на различных плавательных средствах. Включает в себя элементы экстремального спорта и спокойного отдыха на воде.</p>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Основные характеристики</h4>
+                        <ul>
+                            <li><strong>Категория сложности:</strong> От I (легкие) до VI (экстремальные) категории рек</li>
+                            <li><strong>Продолжительность:</strong> От одного дня до нескольких недель</li>
+                            <li><strong>Снаряжение:</strong> Плавсредство, весла, спасательные жилеты, гермомешки</li>
+                            <li><strong>Физическая подготовка:</strong> Хорошая физическая форма, умение плавать</li>
+                            <li><strong>Навыки:</strong> Техника гребли, чтение реки, спасработы на воде</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Типы плавсредств</h4>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <h5>Байдарки</h5>
+                                <ul>
+                                    <li>Для спокойных рек и озер</li>
+                                    <li>Вместимость: 1-3 человека</li>
+                                    <li>Хорошая устойчивость</li>
+                                    <li>Подходят для начинающих</li>
+                                </ul>
+                            </div>
+                            <div class="info-item">
+                                <h5>Катамараны</h5>
+                                <ul>
+                                    <li>Для рек с порогами</li>
+                                    <li>Вместимость: 2-6 человек</li>
+                                    <li>Высокая устойчивость</li>
+                                    <li>Для спортивных сплавов</li>
+                                </ul>
+                            </div>
+                            <div class="info-item">
+                                <h5>Рафты</h5>
+                                <ul>
+                                    <li>Для бурных рек</li>
+                                    <li>Вместимость: 4-12 человек</li>
+                                    <li>Максимальная безопасность</li>
+                                    <li>Для коммерческих сплавов</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Классификация рек по сложности</h4>
+                        <ul>
+                            <li><strong>I категория:</strong> Легкие препятствия, небольшая скорость течения</li>
+                            <li><strong>II категория:</strong> Несложные пороги, требует базовых навыков</li>
+                            <li><strong>III категория:</strong> Сложные пороги, необходим опыт</li>
+                            <li><strong>IV категория:</strong> Очень сложные пороги, для опытных водников</li>
+                            <li><strong>V-VI категории:</strong> Экстремальная сложность, для профессионалов</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tips-box">
+                        <h4>Техника безопасности на воде:</h4>
+                        <p>1. Всегда надевайте спасательный жилет, даже в спокойной воде.</p>
+                        <p>2. Изучите маршрут заранее, знайте расположение опасных участков.</p>
+                        <p>3. Упаковывайте все вещи в гермомешки (сухие мешки).</p>
+                        <p>4. Имейте план действий при перевороте судна.</p>
+                        <p>5. Никогда не ходите в водный поход в одиночку, минимальная группа — 3 судна.</p>
+                    </div>
+                `
+            },
+            
+            mountain: {
+                title: "Горные походы",
+                content: `
+                    <h2>Горные походы</h2>
+                    <span class="difficulty-level difficulty-hard">Сложность: высокая</span>
+                    <div class="season-tags">
+                        <span class="season-tag">Лето</span>
+                        <span class="season-tag">Ранняя осень</span>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Что это такое?</h4>
+                        <p>Горный туризм — вид туризма, связанный с передвижением по горной местности, преодолением перевалов, восхождением на вершины. Требует специальных навыков и снаряжения.</p>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Основные характеристики</h4>
+                        <ul>
+                            <li><strong>Высота:</strong> От 1500 до 7000+ метров над уровнем моря</li>
+                            <li><strong>Продолжительность:</strong> От нескольких дней до нескольких недель</li>
+                            <li><strong>Снаряжение:</strong> Специальное горное снаряжение, кошки, ледоруб, страховка</li>
+                            <li><strong>Физическая подготовка:</strong> Отличная выносливость, акклиматизация к высоте</li>
+                            <li><strong>Навыки:</strong> Техника передвижения в горах, страховка, работа с веревкой</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Категории сложности горных маршрутов</h4>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <h5>1А-1Б категория</h5>
+                                <ul>
+                                    <li>Начальная сложность</li>
+                                    <li>Простые перевалы</li>
+                                    <li>Для начинающих альпинистов</li>
+                                    <li>Пример: перевалы Кавказа</li>
+                                </ul>
+                            </div>
+                            <div class="info-item">
+                                <h5>2А-2Б категория</h5>
+                                <ul>
+                                    <li>Средняя сложность</li>
+                                    <li>Ледовые участки</li>
+                                    <li>Требуется опыт</li>
+                                    <li>Пример: Эльбрус (запад)</li>
+                                </ul>
+                            </div>
+                            <div class="info-item">
+                                <h5>3А-3Б категория</h5>
+                                <ul>
+                                    <li>Высокая сложность</li>
+                                    <li>Сложное скалолазание</li>
+                                    <li>Для опытных альпинистов</li>
+                                    <li>Пример: Казбек, Монблан</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Особые риски и подготовка</h4>
+                        <ul>
+                            <li><strong>Высотная болезнь:</strong> Акклиматизация обязательна, контроль состояния</li>
+                            <li><strong>Погодные условия:</strong> Быстрая смена погоды, вероятность гроз</li>
+                            <li><strong>Лавинная опасность:</strong> Знание лавиноопасных склонов, снаряжение</li>
+                            <li><strong>Техническая сложность:</strong> Умение работать со снаряжением</li>
+                            <li><strong>Логистика:</strong> План эвакуации, связь, запасные варианты</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tips-box">
+                        <h4>Главные правила безопасности в горах:</h4>
+                        <p>1. Никогда не ходите в горы в одиночку, оптимальный размер группы — 4-6 человек.</p>
+                        <p>2. Сообщайте о своем маршруте и предполагаемых сроках в спасательную службу.</p>
+                        <p>3. Учитывайте время: начинайте восхождение до рассвета, спускайтесь до темноты.</p>
+                        <p>4. Слушайте опытного руководителя, не принимайте необдуманных решений.</p>
+                        <p>5. Имейте запас времени и сил на непредвиденные обстоятельства.</p>
+                    </div>
+                `
+            },
+            
+            skiing: {
+                title: "Лыжные походы",
+                content: `
+                    <h2>Лыжные походы</h2>
+                    <span class="difficulty-level difficulty-extreme">Сложность: экстремальная</span>
+                    <div class="season-tags">
+                        <span class="season-tag">Зима</span>
+                        <span class="season-tag">Ранняя весна</span>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Что это такое?</h4>
+                        <p>Лыжный туризм — вид активного отдыха, представляющий собой путешествие на лыжах по заснеженной местности с преодолением естественных препятствий. Один из самых сложных и экстремальных видов туризма.</p>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Основные характеристики</h4>
+                        <ul>
+                            <li><strong>Дистанция:</strong> 15-30 км в день в зависимости от условий</li>
+                            <li><strong>Температуры:</strong> От -5°C до -30°C и ниже</li>
+                            <li><strong>Снаряжение:</strong> Специальные лыжи, теплая одежда, палатки для зимовки</li>
+                            <li><strong>Физическая подготовка:</strong> Отличная выносливость, адаптация к холоду</li>
+                            <li><strong>Навыки:</strong> Техника передвижения на лыжах, зимний бивак, оценка снега</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Типы лыж для туризма</h4>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <h5>Горные лыжи</h5>
+                                <ul>
+                                    <li>Для подготовленных склонов</li>
+                                    <li>Подъем на подъемнике</li>
+                                    <li>Спуск по трассам</li>
+                                    <li>Не для многодневных походов</li>
+                                </ul>
+                            </div>
+                            <div class="info-item">
+                                <h5>Туристические лыжи</h5>
+                                <ul>
+                                    <li>Широкие, с камусом</li>
+                                    <li>Для целины и подъемов</li>
+                                    <li>Крепления с пяточным ремнем</li>
+                                    <li>Для походов с рюкзаком</li>
+                                </ul>
+                            </div>
+                            <div class="info-item">
+                                <h5>Беговые лыжи</h5>
+                                <ul>
+                                    <li>Узкие, легкие</li>
+                                    <li>Для подготовленной лыжни</li>
+                                    <li>Высокая скорость</li>
+                                    <li>Для легких походов</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Особенности зимнего похода</h4>
+                        <ul>
+                            <li><strong>Тепловой режим:</strong> Система многослойной одежды, контроль потоотделения</li>
+                            <li><strong>Питание:</strong> Высококалорийная пища, горячее питье</li>
+                            <li><strong>Ночевка:</strong> Зимние палатки, теплые спальники (-15°C и ниже)</li>
+                            <li><strong>Навигация:</strong> Сложность ориентирования из-за снежного покрова</li>
+                            <li><strong>Безопасность:</strong> Риск обморожения, лавин, метелей</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tips-box">
+                        <h4>Зимняя экипировка и безопасность:</h4>
+                        <p>1. Одевайтесь по принципу "капусты": несколько тонких слоев вместо одного толстого.</p>
+                        <p>2. Всегда имейте запасные носки и варежки (они быстро намокают).</p>
+                        <p>3. Не допускайте перегрева: снимайте слои одежды перед интенсивным движением.</p>
+                        <p>4. Пейте горячий чай каждые 1-2 часа для поддержания температуры тела.</p>
+                        <p>5. Проверяйте состояние друг друга на предмет обморожения (нос, щеки, пальцы).</p>
+                    </div>
+                `
+            },
+            
+            combined: {
+                title: "Комбинированные походы",
+                content: `
+                    <h2>Комбинированные походы</h2>
+                    <span class="difficulty-level difficulty-hard">Сложность: высокая</span>
+                    <div class="season-tags">
+                        <span class="season-tag">Лето</span>
+                        <span class="season-tag">Осень</span>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Что это такое?</h4>
+                        <p>Комбинированный туризм — вид путешествий, сочетающий различные способы передвижения в одном маршруте. Позволяет максимально эффективно исследовать труднодоступные районы и разнообразить впечатления.</p>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Основные характеристики</h4>
+                        <ul>
+                            <li><strong>Продолжительность:</strong> Обычно от 7 до 21 дня</li>
+                            <li><strong>Способы передвижения:</strong> Пешком, на велосипеде, на лодке, иногда с техникой</li>
+                            <li><strong>Снаряжение:</strong> Разнообразное, адаптированное под каждый этап</li>
+                            <li><strong>Физическая подготовка:</strong> Универсальная, хорошая адаптивность</li>
+                            <li><strong>Навыки:</strong> Мультиспортивная подготовка, логистическое планирование</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Популярные комбинации</h4>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <h5>Пеший + водный</h5>
+                                <ul>
+                                    <li>Подход к реке пешком</li>
+                                    <li>Сплав по реке</li>
+                                    <li>Выход к цивилизации</li>
+                                    <li>Пример: Алтай, Саяны</li>
+                                </ul>
+                            </div>
+                            <div class="info-item">
+                                <h5>Вело + пеший</h5>
+                                <ul>
+                                    <li>Подъезд к горам на велосипеде</li>
+                                    <li>Восхождение пешком</li>
+                                    <li>Возвращение на велосипеде</li>
+                                    <li>Пример: Кавказ, Урал</li>
+                                </ul>
+                            </div>
+                            <div class="info-item">
+                                <h5>Лыжный + пеший</h5>
+                                <ul>
+                                    <li>Подход по снегу на лыжах</li>
+                                    <li>Восхождение пешком (кошки)</li>
+                                    <li>Спуск на лыжах</li>
+                                    <li>Пример: зимние вулканы</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hike-detail-section">
+                        <h4>Особенности планирования</h4>
+                        <ul>
+                            <li><strong>Логистика:</strong> Точек перехода, хранения снаряжения, транспортировки</li>
+                            <li><strong>Снаряжение:</strong> Универсальное или специализированное для каждого этапа</li>
+                            <li><strong>Питание:</strong> Разное для разных видов активности</li>
+                            <li><strong>Группа:</strong> Участники должны быть готовы ко всем видам активности</li>
+                            <li><strong>Бюджет:</strong> Обычно выше из-за разнообразия снаряжения и транспорта</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tips-box">
+                        <h4>Организационные советы:</h4>
+                        <p>1. Тщательно планируйте логистику: где и как будет храниться снаряжение для разных этапов.</p>
+                        <p>2. Проводите тренировки по всем видам активности перед походом.</p>
+                        <p>3. Имейте запасные варианты на случай изменения погоды или условий.</p>
+                        <p>4. Распределяйте обязанности в группе согласно навыкам участников.</p>
+                        <p>5. Документируйте опыт: комбинированные походы — отличный материал для отчетов и фильмов.</p>
+                    </div>
+                `
+            }
+        };
+
+        // База данных группового снаряжения
+        const groupGearDatabase = {
+            commonGroup: [
+                {name: "Большая групповая палатка", info: "Палатка на 3-4 человека или несколько палат на всю группу. Учитывать количество участников.", category: "Жилье"},
+                {name: "Общая кухонная зона (горелка, котелки)", info: "2-3 горелки на группу, котелки 3-5 литров для приготовления пищи на всех.", category: "Питание"},
+                {name: "Общественная аптечка", info: "Полная аптечка на группу с перевязочными материалами, лекарствами, инструментами.", category: "Медицина"},
+                {name: "Ремонтный набор для группы", info: "Инструменты, запчасти, клей, нитки для ремонта снаряжения всей группы.", category: "Ремонт"},
+                {name: "Навигационное оборудование", info: "GPS, карты местности, компас. Минимум 2 набора на группу.", category: "Навигация"},
+                {name: "Средства связи", info: "Спутниковый телефон, рации на случай разделения группы.", category: "Связь"},
+                {name: "Общий тент/навес", info: "Для укрытия от дождя, солнца во время привалов.", category: "Жилье"},
+                {name: "Групповая пила/топор", info: "Для заготовки дров, устройства лагеря.", category: "Инструменты"},
+                {name: "Водяной фильтр/таблетки", info: "Для очистки воды для всей группы. Рассчитать 3-4 литра на человека в день.", category: "Вода"},
+                {name: "Коллективные игры/развлечения", info: "Карты, книги, игры для вечернего досуга.", category: "Развлечения"}
+            ],
+            
+            groupSize: {
+                "2": [
+                    {name: "Палатка на 2-3 человека", info: "Одна общая палатка или две отдельных.", category: "Жилье"},
+                    {name: "1 газовая горелка", info: "Достаточно одной горелки на двоих.", category: "Питание"},
+                    {name: "Котелок 2-3 литра", info: "Для приготовления пищи на двоих.", category: "Питание"}
+                ],
+                "3": [
+                    {name: "Палатка на 3-4 человека", info: "Одна большая палатка для всей группы.", category: "Жилье"},
+                    {name: "1-2 газовые горелки", info: "Для быстрого приготовления пищи.", category: "Питание"},
+                    {name: "Котелок 3-4 литра", info: "Для приготовления пищи на троих.", category: "Питание"}
+                ],
+                "4": [
+                    {name: "Палатка на 4 человека или 2 палатки по 2", info: "В зависимости от предпочтений группы.", category: "Жилье"},
+                    {name: "2 газовые горелки", info: "Для одновременного приготовления разных блюд.", category: "Питание"},
+                    {name: "Котелок 4-5 литров", info: "Для приготовления пищи на четверых.", category: "Питание"},
+                    {name: "Дополнительный газовый баллон", info: "Запасной баллон на случай непредвиденных обстоятельств.", category: "Питание"}
+                ],
+                "5": [
+                    {name: "2-3 палатки", info: "Распределение по 2-3 человека в палатке.", category: "Жилье"},
+                    {name: "2-3 газовые горелки", info: "Для эффективного приготовления пищи на большую группу.", category: "Питание"},
+                    {name: "2 котла 3-4 литра", info: "Для параллельного приготовления.", category: "Питание"},
+                    {name: "Увеличенный запас воды", info: "Фильтр большей производительности или дополнительные таблетки.", category: "Вода"}
+                ],
+                "6": [
+                    {name: "3 палатки на 2 человека", info: "Оптимальное распределение по весу.", category: "Жилье"},
+                    {name: "3 газовые горелки", info: "Для быстрого приготовления пищи на шестерых.", category: "Питание"},
+                    {name: "Организационная доска/блокнот", info: "Для планирования и распределения обязанностей.", category: "Организация"},
+                    {name: "Групповой рюкзак для общего снаряжения", info: "Для переноски общего снаряжения по очереди.", category: "Транспортировка"}
+                ],
+                "7": [
+                    {name: "3-4 палатки", info: "В зависимости от состава группы.", category: "Жилье"},
+                    {name: "3-4 газовые горелки", info: "Необходимо для эффективного приготовления.", category: "Питание"},
+                    {name: "Система дежурств", info: "Четкий график дежурств по кухне, настройке лагеря.", category: "Организация"},
+                    {name: "Групповая аптечка расширенная", info: "С учетом большего количества людей.", category: "Медицина"}
+                ],
+                "8": [
+                    {name: "4 палатки на 2 человека", info: "Стандартное распределение.", category: "Жилье"},
+                    {name: "4 газовые горелки", info: "Минимум 4 горелки для такой группы.", category: "Питание"},
+                    {name: "Групповой менеджер снаряжения", info: "Ответственный за учет и распределение общего снаряжения.", category: "Организация"},
+                    {name: "Дополнительные средства связи", info: "Рации для подгрупп при разделении.", category: "Связь"}
+                ],
+                "9": [
+                    {name: "Кемпинговая организация", info: "Четкое зонирование лагеря: кухня, спальная зона, отдых.", category: "Организация"},
+                    {name: "Профессиональная аптечка", info: "С возможностью оказания первой помощи нескольким пострадавшим.", category: "Медицина"},
+                    {name: "Система водоснабжения", info: "Большие емкости для воды, мощный фильтр.", category: "Вода"},
+                    {name: "Групповое страхование", info: "Документы на всех участников.", category: "Документы"}
+                ],
+                "10": [
+                    {name: "Экспедиционная организация", info: "Полная структура: руководитель, медик, завхоз, навигатор.", category: "Организация"},
+                    {name: "Дублирование критического снаряжения", info: "Запасные горелки, фильтры, средства связи.", category: "Резерв"},
+                    {name: "Система эвакуации", info: "План и средства для экстренной эвакуации.", category: "Безопасность"},
+                    {name: "Групповой бюджет и учет", info: "Система учета общих расходов.", category: "Финансы"}
+                ]
+            },
+            
+            groupDuration: {
+                "2-3": [
+                    {name: "Еда на 3 дня на всю группу", info: "Рассчитать по 500-700г на человека в день.", category: "Питание"},
+                    {name: "1 газовый баллон на 2 человека", info: "Примерный расчет: 230г баллон на 2-3 дня приготовления на 2 человек.", category: "Питание"},
+                    {name: "Минимальный ремонтный набор", info: "Основные инструменты для быстрого ремонта.", category: "Ремонт"}
+                ],
+                "4-7": [
+                    {name: "Еда на 7+ дней на всю группу", info: "Тщательное планирование меню, разнообразие.", category: "Питание"},
+                    {name: "2-3 газовых баллона на человека", info: "С учетом приготовления завтрака и ужина.", category: "Питание"},
+                    {name: "Расширенная аптечка", info: "С лекарствами на случай распространенных заболеваний.", category: "Медицина"},
+                    {name: "Солнечная панель для зарядки", info: "Для зарядки телефонов, GPS, фонарей.", category: "Энергия"}
+                ],
+                "8-14": [
+                    {name: "Еда на 14+ дней на всю группу", info: "Сбалансированное питание, витаминные добавки.", category: "Питание"},
+                    {name: "Спутниковый телефон", info: "Для связи в отдаленных районах.", category: "Связь"},
+                    {name: "Профессиональная медицинская аптечка", info: "С возможностью оказания квалифицированной помощи.", category: "Медицина"},
+                    {name: "Запасные части для снаряжения", info: "Критические запчасти для ремонта в полевых условиях.", category: "Ремонт"}
+                ],
+                "15+": [
+                    {name: "Экспедиционные запасы еды", info: "С учетом возможных задержек, +30% к расчетам.", category: "Питание"},
+                    {name: "Дублирование всех критических систем", info: "Запасные горелки, фильтры, средства связи.", category: "Резерв"},
+                    {name: "Полный медицинский комплект", info: "С возможностью проведения простых медицинских процедур.", category: "Медицина"},
+                    {name: "Спутниковый трекер", info: "Для постоянного отслеживания местоположения группы.", category: "Навигация"}
+                ]
+            },
+            
+            groupSeason: {
+                spring: [
+                    {name: "Общий тент от дождя", info: "Большой тент для укрытия всей группы во время дождя.", category: "Жилье"},
+                    {name: "Групповые гамаши", info: "Для защиты от промокания в мокрой траве.", category: "Одежда"},
+                    {name: "Общий запас сухих дров", info: "Или газовая горелка с увеличенным запасом топлива.", category: "Питание"}
+                ],
+                summer: [
+                    {name: "Общий навес от солнца", info: "Тент для создания тени в лагере.", category: "Жилье"},
+                    {name: "Групповой запас воды", info: "Увеличенный запас воды или мощный фильтр.", category: "Вода"},
+                    {name: "Средства от насекомых на всю группу", info: "Спреи, кремы, москитные сетки.", category: "Гигиена"}
+                ],
+                autumn: [
+                    {name: "Общая печка/обогреватель", info: "Для обогрева палатки или общего пространства.", category: "Жилье"},
+                    {name: "Групповой запас теплой одежды", info: "Дополнительные теплые вещи на случай похолодания.", category: "Одежда"},
+                    {name: "Сухие дрова/топливо", info: "Увеличенный запас для обогрева.", category: "Питание"}
+                ],
+                winter: [
+                    {name: "Зимняя палатка с печкой", info: "Специальная палатка для зимних условий.", category: "Жилье"},
+                    {name: "Групповой обогреватель", info: "Для поддержания температуры в лагере.", category: "Жилье"},
+                    {name: "Лавинное снаряжение", info: "Лавинные датчики, щупы, лопаты на всю группу.", category: "Безопасность"},
+                    {name: "Система снеготаяния", info: "Для получения воды из снега.", category: "Вода"}
+                ]
+            }
+        };
+
+        // Основная инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            // ========== МОБИЛЬНОЕ МЕНЮ ==========
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navMenu = document.getElementById('nav-menu');
+            
+            mobileMenu.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+            });
+            
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                });
+            });
+
+            // ========== МОДАЛЬНЫЕ ОКНА ==========
+            const infoModal = document.getElementById('infoModal');
+            const closeModal = document.getElementById('closeModal');
+            const modalContent = document.getElementById('modalContent');
+            
+            // Обработчики для снаряжения
+            document.querySelectorAll('.gear-item.clickable').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    const gearType = e.currentTarget.id.replace('-item', '');
+                    if (gearData[gearType]) {
+                        modalContent.innerHTML = gearData[gearType].content;
+                        infoModal.classList.add('active');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+            
+            // Обработчики для походов
+            document.querySelectorAll('.hike-type.clickable').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    const hikeType = e.currentTarget.id.replace('-item', '');
+                    if (hikeData[hikeType]) {
+                        modalContent.innerHTML = hikeData[hikeType].content;
+                        infoModal.classList.add('active');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+            
+            closeModal.addEventListener('click', () => {
+                infoModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            infoModal.addEventListener('click', (e) => {
+                if (e.target === infoModal) {
+                    infoModal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+
+            // ========== ЛИЧНЫЙ ТЕСТ ==========
+            const steps = document.querySelectorAll('.quiz-step');
+            const progressBar = document.getElementById('progressBar');
+            let currentStep = 0;
+            let quizAnswers = {
+                type: null,
+                duration: null,
+                season: null,
+                advanced: {
+                    withChildren: false,
+                    withDog: false,
+                    firstAidExtended: false,
+                    comfortLevel: 'minimal',
+                    weatherRain: false,
+                    weatherCold: false,
+                    weatherHot: false
+                }
+            };
+
+            function updateProgress() {
+                const progress = ((currentStep + 1) / steps.length) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+
+            // Выбор опций
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const parent = this.parentElement;
+                    parent.querySelectorAll('.quiz-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                });
+            });
+
+            function collectAdvancedOptions() {
+                quizAnswers.advanced.withChildren = document.getElementById('withChildren').checked;
+                quizAnswers.advanced.withDog = document.getElementById('withDog').checked;
+                quizAnswers.advanced.firstAidExtended = document.getElementById('firstAidExtended').checked;
+                
+                const comfortLevel = document.querySelector('input[name="comfortLevel"]:checked');
+                if (comfortLevel) {
+                    quizAnswers.advanced.comfortLevel = comfortLevel.value;
+                }
+                
+                quizAnswers.advanced.weatherRain = document.getElementById('weatherRain').checked;
+                quizAnswers.advanced.weatherCold = document.getElementById('weatherCold').checked;
+                quizAnswers.advanced.weatherHot = document.getElementById('weatherHot').checked;
+            }
+
+            // Навигация по личному тесту
+            document.getElementById('nextStep1').addEventListener('click', function() {
+                const selected = document.querySelector('#step1 .quiz-option.selected');
+                if (selected) {
+                    quizAnswers.type = selected.getAttribute('data-value');
+                    collectAdvancedOptions();
+                    steps[currentStep].classList.remove('active');
+                    currentStep = 1;
+                    steps[currentStep].classList.add('active');
+                    updateProgress();
+                } else {
+                    alert('Пожалуйста, выберите тип похода');
+                }
+            });
+
+            document.getElementById('nextStep2').addEventListener('click', function() {
+                const selected = document.querySelector('#step2 .quiz-option.selected');
+                if (selected) {
+                    quizAnswers.duration = selected.getAttribute('data-value');
+                    collectAdvancedOptions();
+                    steps[currentStep].classList.remove('active');
+                    currentStep = 2;
+                    steps[currentStep].classList.add('active');
+                    updateProgress();
+                } else {
+                    alert('Пожалуйста, выберите продолжительность похода');
+                }
+            });
+
+            document.getElementById('prevStep2').addEventListener('click', function() {
+                steps[currentStep].classList.remove('active');
+                currentStep = 0;
+                steps[currentStep].classList.add('active');
+                updateProgress();
+            });
+
+            document.getElementById('nextStep3').addEventListener('click', function() {
+                const selected = document.querySelector('#step3 .quiz-option.selected');
+                if (selected) {
+                    quizAnswers.season = selected.getAttribute('data-value');
+                    collectAdvancedOptions();
+                    generatePersonalGearList(quizAnswers);
+                    steps[currentStep].classList.remove('active');
+                    currentStep = 3;
+                    steps[currentStep].classList.add('active');
+                    updateProgress();
+                } else {
+                    alert('Пожалуйста, выберите время года');
+                }
+            });
+
+            document.getElementById('prevStep3').addEventListener('click', function() {
+                steps[currentStep].classList.remove('active');
+                currentStep = 1;
+                steps[currentStep].classList.add('active');
+                updateProgress();
+            });
+
+            // Генерация личного списка
+            function generatePersonalGearList(answers) {
+                const checklist = document.getElementById('gearChecklist');
+                const typeNames = {
+                    hiking: 'Пеший',
+                    biking: 'Велосипедный',
+                    water: 'Водный',
+                    mountain: 'Горный',
+                    skiing: 'Лыжный',
+                    combined: 'Комбинированный'
+                };
+                
+                const seasonNames = {
+                    spring: 'Весна',
+                    summer: 'Лето',
+                    autumn: 'Осень',
+                    winter: 'Зима'
+                };
+                
+                const durationNames = {
+                    '1': '1 день',
+                    '2-3': '2-3 дня',
+                    '4-7': '4-7 дней',
+                    '8-14': '8-14 дней',
+                    '15+': '15+ дней'
+                };
+                
+                document.getElementById('hikeTitle').textContent = 
+                    `${typeNames[answers.type]} поход на ${durationNames[answers.duration]} ${seasonNames[answers.season].toLowerCase()}`;
+                
+                document.getElementById('hikeDescription').textContent = 
+                    `Тип: ${typeNames[answers.type]} поход | Длительность: ${durationNames[answers.duration]} | Сезон: ${seasonNames[answers.season]}`;
+                
+                // База данных личного снаряжения
+                const personalGearDB = {
+                    hiking: {
+                        basic: [
+                            {name: "Рюкзак 50-70л", info: "Вместительный рюкзак с системой поддержки спины. Выбирать по росту и объему.", category: "Основное"},
+                            {name: "Палатка 2-3 человека", info: "Легкая треккинговая палатка. Вес не более 2-2.5 кг на человека.", category: "Жилье"},
+                            {name: "Спальник", info: "Температура комфорта зависит от сезона. Весенне-осенний: до -5°C.", category: "Жилье"},
+                            {name: "Каремат/пенка", info: "Изоляция от холода земли. Толщина от 1.5 см для комфорта.", category: "Жилье"}
+                        ],
+                        clothing: [
+                            {name: "Трекинговые ботинки", info: "С поддержкой голеностопа, мембрана Gore-Tex для водонепроницаемости.", category: "Одежда"},
+                            {name: "Термобелье", info: "Синтетическое или шерсть мериноса. 2 комплекта: для движения и для сна.", category: "Одежда"},
+                            {name: "Флисовая кофта", info: "Средний слой для тепла. Polartec 100 или 200.", category: "Одежда"},
+                            {name: "Ветрозащитная куртка", info: "Легкая, защищает от ветра. Желательно с мембраной.", category: "Одежда"},
+                            {name: "Непромокаемые штаны", info: "На случай дождя. Должны надеваться поверх основных брюк.", category: "Одежда"}
+                        ]
+                    }
+                };
+                
+                let gearListHTML = '';
+                const gearCategories = personalGearDB[answers.type] || personalGearDB.hiking;
+                
+                Object.keys(gearCategories).forEach(category => {
+                    const items = gearCategories[category];
+                    gearListHTML += `
+                        <div class="checklist-category">
+                            <h4>${category === 'basic' ? 'Основное снаряжение' : 'Одежда'} (${items.length})</h4>
+                            <div>`;
+                    
+                    items.forEach((item, index) => {
+                        const itemId = `personal-gear-${category}-${index}`;
+                        gearListHTML += `
+                            <div class="checklist-item">
+                                <input type="checkbox" id="${itemId}" data-category="${category}">
+                                <span class="item-name tooltip">${item.name}<span class="tooltip-text">${item.info}</span></span>
+                                <span class="item-info tooltip">ℹ️<span class="tooltip-text">${item.info}</span></span>
+                            </div>
+                        `;
+                    });
+                    
+                    gearListHTML += `</div></div>`;
+                });
+                
+                checklist.innerHTML = gearListHTML;
+                
+                // Добавляем обработчики для чекбоксов
+                document.querySelectorAll('#gearChecklist input[type="checkbox"]').forEach(checkbox => {
+                    checkbox.addEventListener('change', updatePersonalChecklistStats);
+                });
+                
+                updatePersonalChecklistStats();
+            }
+
+            function updatePersonalChecklistStats() {
+                const totalItems = document.querySelectorAll('#gearChecklist input[type="checkbox"]').length;
+                const checkedItems = document.querySelectorAll('#gearChecklist input[type="checkbox"]:checked').length;
+                const percent = totalItems > 0 ? Math.round((checkedItems / totalItems) * 100) : 0;
+                
+                document.getElementById('totalItems').textContent = totalItems;
+                document.getElementById('packedItems').textContent = checkedItems;
+                document.getElementById('percentPacked').textContent = `${percent}%`;
+                
+                document.querySelectorAll('#gearChecklist input[type="checkbox"]').forEach(checkbox => {
+                    const item = checkbox.closest('.checklist-item');
+                    if (checkbox.checked) {
+                        item.classList.add('checked');
+                    } else {
+                        item.classList.remove('checked');
+                    }
+                });
+            }
+
+            // Кнопки личного теста
+            document.getElementById('resetQuiz').addEventListener('click', function() {
+                steps[currentStep].classList.remove('active');
+                currentStep = 0;
+                steps[currentStep].classList.add('active');
+                updateProgress();
+                
+                document.querySelectorAll('.quiz-option').forEach(option => {
+                    option.classList.remove('selected');
+                });
+                
+                document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                    checkbox.checked = false;
+                });
+                
+                document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    if (radio.id === 'comfortMinimal') {
+                        radio.checked = true;
+                    } else {
+                        radio.checked = false;
+                    }
+                });
+                
+                // Сброс списка снаряжения
+                document.getElementById('gearChecklist').innerHTML = '';
+                updatePersonalChecklistStats();
+            });
+
+            document.getElementById('printList').addEventListener('click', function() {
+                window.print();
+            });
+
+            document.getElementById('saveList').addEventListener('click', function() {
+                alert('Прогресс сохранен в локальном хранилище браузера!');
+                localStorage.setItem('personalGearList', JSON.stringify({
+                    answers: quizAnswers,
+                    packedItems: document.querySelectorAll('#gearChecklist input[type="checkbox"]:checked').length,
+                    totalItems: document.querySelectorAll('#gearChecklist input[type="checkbox"]').length
+                }));
+            });
+
+            // ========== ГРУППОВОЙ ТЕСТ ==========
+            const groupSteps = document.querySelectorAll('.group-step');
+            const groupProgressBar = document.getElementById('groupProgressBar');
+            let currentGroupStep = 0;
+            
+            let groupAnswers = {
+                groupSize: 4,
+                groupDuration: "4-7",
+                groupSeason: "summer",
+                groupMembers: ["Алексей", "Мария", "Дмитрий", "Елена"],
+                groupSpecial: {
+                    withChildren: false,
+                    withBeginners: false,
+                    withMedical: false
+                },
+                responsibilities: {}
+            };
+
+            function updateGroupProgress() {
+                const progress = ((currentGroupStep + 1) / groupSteps.length) * 100;
+                groupProgressBar.style.width = `${progress}%`;
+            }
+
+            // Инициализация кнопок удаления участников
+            document.querySelectorAll('.member-remove').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const memberDiv = this.closest('.group-member');
+                    if (document.querySelectorAll('.group-member').length > 1) {
+                        memberDiv.remove();
+                    } else {
+                        alert('В группе должен быть хотя бы один участник');
+                    }
+                });
+            });
+
+            // Добавление участника
+            document.getElementById('addMember').addEventListener('click', function() {
+                const membersContainer = document.getElementById('groupMembers');
+                const newMember = document.createElement('div');
+                newMember.className = 'group-member';
+                newMember.innerHTML = `
+                    <input type="text" class="member-name" placeholder="Имя участника">
+                    <button type="button" class="member-remove">Удалить</button>
+                `;
+                membersContainer.appendChild(newMember);
+                
+                newMember.querySelector('.member-remove').addEventListener('click', function() {
+                    if (document.querySelectorAll('.group-member').length > 1) {
+                        newMember.remove();
+                    } else {
+                        alert('В группе должен быть хотя бы один участник');
+                    }
+                });
+            });
+
+            // Шаг 1 -> Шаг 2
+            document.getElementById('nextGroupStep1').addEventListener('click', function() {
+                groupAnswers.groupSize = parseInt(document.getElementById('groupSize').value);
+                groupAnswers.groupDuration = document.getElementById('groupDuration').value;
+                groupAnswers.groupSeason = document.getElementById('groupSeason').value;
+                groupAnswers.groupSpecial.withChildren = document.getElementById('groupWithChildren').checked;
+                groupAnswers.groupSpecial.withBeginners = document.getElementById('groupWithBeginners').checked;
+                groupAnswers.groupSpecial.withMedical = document.getElementById('groupWithMedical').checked;
+                
+                groupSteps[currentGroupStep].classList.remove('active');
+                currentGroupStep = 1;
+                groupSteps[currentGroupStep].classList.add('active');
+                updateGroupProgress();
+            });
+
+            // Шаг 2 -> Шаг 3
+            document.getElementById('nextGroupStep2').addEventListener('click', function() {
+                const memberInputs = document.querySelectorAll('.member-name');
+                groupAnswers.groupMembers = [];
+                memberInputs.forEach(input => {
+                    if (input.value.trim() !== '') {
+                        groupAnswers.groupMembers.push(input.value.trim());
+                    }
+                });
+                
+                if (groupAnswers.groupMembers.length < 2) {
+                    alert('Добавьте хотя бы 2 участника');
+                    return;
+                }
+                
+                generateResponsibilities();
+                
+                groupSteps[currentGroupStep].classList.remove('active');
+                currentGroupStep = 2;
+                groupSteps[currentGroupStep].classList.add('active');
+                updateGroupProgress();
+            });
+
+            document.getElementById('prevGroupStep2').addEventListener('click', function() {
+                groupSteps[currentGroupStep].classList.remove('active');
+                currentGroupStep = 0;
+                groupSteps[currentGroupStep].classList.add('active');
+                updateGroupProgress();
+            });
+
+            // Шаг 3 -> Шаг 4
+            document.getElementById('nextGroupStep3').addEventListener('click', function() {
+                collectResponsibilities();
+                generateGroupGearList();
+                
+                groupSteps[currentGroupStep].classList.remove('active');
+                currentGroupStep = 3;
+                groupSteps[currentGroupStep].classList.add('active');
+                updateGroupProgress();
+            });
+
+            document.getElementById('prevGroupStep3').addEventListener('click', function() {
+                groupSteps[currentGroupStep].classList.remove('active');
+                currentGroupStep = 1;
+                groupSteps[currentGroupStep].classList.add('active');
+                updateGroupProgress();
+            });
+
+            function generateResponsibilities() {
+                const container = document.getElementById('groupResponsibilities');
+                container.innerHTML = '';
+                
+                let allGroupGear = [];
+                
+                // Собираем все групповые предметы
+                if (groupGearDatabase.commonGroup) {
+                    allGroupGear = [...groupGearDatabase.commonGroup];
+                }
+                
+                if (groupGearDatabase.groupSize && groupGearDatabase.groupSize[groupAnswers.groupSize]) {
+                    allGroupGear = [...allGroupGear, ...groupGearDatabase.groupSize[groupAnswers.groupSize]];
+                }
+                
+                if (groupGearDatabase.groupDuration && groupGearDatabase.groupDuration[groupAnswers.groupDuration]) {
+                    allGroupGear = [...allGroupGear, ...groupGearDatabase.groupDuration[groupAnswers.groupDuration]];
+                }
+                
+                if (groupGearDatabase.groupSeason && groupGearDatabase.groupSeason[groupAnswers.groupSeason]) {
+                    allGroupGear = [...allGroupGear, ...groupGearDatabase.groupSeason[groupAnswers.groupSeason]];
+                }
+                
+                // Группируем по категориям
+                const categorizedGear = {};
+                allGroupGear.forEach(item => {
+                    if (!categorizedGear[item.category]) {
+                        categorizedGear[item.category] = [];
+                    }
+                    categorizedGear[item.category].push(item);
+                });
+                
+                // Создаем элементы для распределения
+                Object.keys(categorizedGear).forEach(category => {
+                    const categoryDiv = document.createElement('div');
+                    categoryDiv.className = 'checklist-category';
+                    categoryDiv.innerHTML = `<h4>${category}</h4>`;
+                    
+                    categorizedGear[category].forEach(item => {
+                        const responsibilityDiv = document.createElement('div');
+                        responsibilityDiv.className = 'group-responsibility';
+                        responsibilityDiv.innerHTML = `
+                            <div class="responsibility-name tooltip">${item.name}<span class="tooltip-text">${item.info}</span></div>
+                            <select class="responsibility-select" data-item="${item.name}">
+                                <option value="">Не назначено</option>
+                                ${groupAnswers.groupMembers.map(member => `<option value="${member}">${member}</option>`).join('')}
+                            </select>
+                        `;
+                        categoryDiv.appendChild(responsibilityDiv);
+                    });
+                    
+                    container.appendChild(categoryDiv);
+                });
+            }
+
+            function collectResponsibilities() {
+                groupAnswers.responsibilities = {};
+                document.querySelectorAll('.responsibility-select').forEach(select => {
+                    const itemName = select.getAttribute('data-item');
+                    const responsiblePerson = select.value;
+                    if (responsiblePerson) {
+                        groupAnswers.responsibilities[itemName] = responsiblePerson;
+                    }
+                });
+            }
+
+            function generateGroupGearList() {
+                const container = document.getElementById('groupChecklist');
+                container.innerHTML = '';
+                
+                // Обновляем заголовок
+                const seasonNames = {
+                    spring: 'Весна',
+                    summer: 'Лето',
+                    autumn: 'Осень',
+                    winter: 'Зима'
+                };
+                
+                const durationNames = {
+                    '2-3': '2-3 дня',
+                    '4-7': '4-7 дней',
+                    '8-14': '8-14 дней',
+                    '15+': '15+ дней'
+                };
+                
+                document.getElementById('groupTitle').textContent = 
+                    `Поход для ${groupAnswers.groupSize} человек на ${durationNames[groupAnswers.groupDuration]} ${seasonNames[groupAnswers.groupSeason].toLowerCase()}`;
+                
+                document.getElementById('groupDescription').textContent = 
+                    `Участники: ${groupAnswers.groupMembers.join(', ')}`;
+                
+                // Собираем все групповые предметы
+                let allGroupGear = [];
+                
+                if (groupGearDatabase.commonGroup) {
+                    allGroupGear = [...groupGearDatabase.commonGroup];
+                }
+                
+                if (groupGearDatabase.groupSize && groupGearDatabase.groupSize[groupAnswers.groupSize]) {
+                    allGroupGear = [...allGroupGear, ...groupGearDatabase.groupSize[groupAnswers.groupSize]];
+                }
+                
+                if (groupGearDatabase.groupDuration && groupGearDatabase.groupDuration[groupAnswers.groupDuration]) {
+                    allGroupGear = [...allGroupGear, ...groupGearDatabase.groupDuration[groupAnswers.groupDuration]];
+                }
+                
+                if (groupGearDatabase.groupSeason && groupGearDatabase.groupSeason[groupAnswers.groupSeason]) {
+                    allGroupGear = [...allGroupGear, ...groupGearDatabase.groupSeason[groupAnswers.groupSeason]];
+                }
+                
+                // Группируем по категориям
+                const categorizedGear = {};
+                allGroupGear.forEach(item => {
+                    if (!categorizedGear[item.category]) {
+                        categorizedGear[item.category] = [];
+                    }
+                    categorizedGear[item.category].push(item);
+                });
+                
+                // Создаем чек-лист
+                Object.keys(categorizedGear).forEach(category => {
+                    const categoryDiv = document.createElement('div');
+                    categoryDiv.className = 'checklist-category';
+                    categoryDiv.innerHTML = `<h4>${category} (${categorizedGear[category].length})</h4>`;
+                    
+                    const listDiv = document.createElement('div');
+                    
+                    categorizedGear[category].forEach((item, index) => {
+                        const itemId = `group-gear-${category.replace(/\s+/g, '-').toLowerCase()}-${index}`;
+                        const responsiblePerson = groupAnswers.responsibilities[item.name] || 'Не назначено';
+                        const itemDiv = document.createElement('div');
+                        itemDiv.className = 'checklist-item';
+                        itemDiv.innerHTML = `
+                            <input type="checkbox" id="${itemId}" data-category="${category}">
+                            <span class="item-name tooltip">${item.name}<span class="tooltip-text">${item.info}<br><br><strong>Ответственный:</strong> ${responsiblePerson}</span></span>
+                            <span class="item-info tooltip">ℹ️<span class="tooltip-text">${item.info}<br><br><strong>Ответственный:</strong> ${responsiblePerson}</span></span>
+                        `;
+                        listDiv.appendChild(itemDiv);
+                    });
+                    
+                    categoryDiv.appendChild(listDiv);
+                    container.appendChild(categoryDiv);
+                });
+                
+                updateGroupChecklistStats();
+                
+                document.querySelectorAll('#groupChecklist input[type="checkbox"]').forEach(checkbox => {
+                    checkbox.addEventListener('change', updateGroupChecklistStats);
+                });
+            }
+
+            function updateGroupChecklistStats() {
+                const totalItems = document.querySelectorAll('#groupChecklist input[type="checkbox"]').length;
+                const checkedItems = document.querySelectorAll('#groupChecklist input[type="checkbox"]:checked').length;
+                const assignedItems = Object.keys(groupAnswers.responsibilities).length;
+                const percentChecked = totalItems > 0 ? Math.round((checkedItems / totalItems) * 100) : 0;
+                const percentAssigned = totalItems > 0 ? Math.round((assignedItems / totalItems) * 100) : 0;
+                
+                document.getElementById('groupTotalItems').textContent = totalItems;
+                document.getElementById('groupAssignedItems').textContent = assignedItems;
+                document.getElementById('groupPercentAssigned').textContent = `${percentAssigned}%`;
+                
+                document.querySelectorAll('#groupChecklist input[type="checkbox"]').forEach(checkbox => {
+                    const item = checkbox.closest('.checklist-item');
+                    if (checkbox.checked) {
+                        item.classList.add('checked');
+                    } else {
+                        item.classList.remove('checked');
+                    }
+                });
+            }
+
+            // Кнопки группового теста
+            document.getElementById('printGroupList').addEventListener('click', function() {
+                window.print();
+            });
+
+            document.getElementById('shareGroupList').addEventListener('click', async function() {
+                const btn = document.getElementById('shareGroupList');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка...';
+                btn.disabled = true;
+                
+                try {
+                    // Формируем сообщение
+                    let message = `<b>📋 План снаряжения для группы</b>\n\n`;
+                    message += `<b>👥 Участники (${groupAnswers.groupMembers.length}):</b> ${groupAnswers.groupMembers.join(', ')}\n`;
+                    message += `<b>📅 Продолжительность:</b> ${groupAnswers.groupDuration} дней\n`;
+                    message += `<b>🌤️ Сезон:</b> ${groupAnswers.groupSeason}\n\n`;
+                    
+                    message += `<b>🧳 Общее снаряжение (${Object.keys(groupAnswers.responsibilities).length} предметов):</b>\n`;
+                    
+                    // Группируем по ответственным
+                    const byPerson = {};
+                    Object.keys(groupAnswers.responsibilities).forEach(item => {
+                        const person = groupAnswers.responsibilities[item];
+                        if (!byPerson[person]) {
+                            byPerson[person] = [];
+                        }
+                        byPerson[person].push(item);
+                    });
+                    
+                    Object.keys(byPerson).forEach(person => {
+                        message += `\n<b>${person}:</b>\n`;
+                        byPerson[person].forEach(item => {
+                            message += `• ${item}\n`;
+                        });
+                    });
+                    
+                    message += `\n<b>📊 Статус:</b> ${Object.keys(groupAnswers.responsibilities).length} из ${document.querySelectorAll('#groupChecklist input[type="checkbox"]').length} предметов распределено`;
+                    
+                    // Демо-режим: показываем сообщение вместо отправки
+                    alert('В демо-режиме сообщение не отправляется. Вот текст для отправки:\n\n' + message);
+                    
+                    // В реальном приложении здесь будет вызов sendToTelegram(message)
+                    // const success = await sendToTelegram(message);
+                    // if (success) {
+                    //     alert('План успешно отправлен в Telegram!');
+                    // }
+                    
+                } catch (error) {
+                    console.error('Ошибка:', error);
+                    alert('Произошла ошибка при формировании плана.');
+                } finally {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+            });
+
+            document.getElementById('resetGroupQuiz').addEventListener('click', function() {
+                groupSteps[currentGroupStep].classList.remove('active');
+                currentGroupStep = 0;
+                groupSteps[currentGroupStep].classList.add('active');
+                updateGroupProgress();
+                
+                // Сброс значений
+                document.getElementById('groupSize').value = 4;
+                document.getElementById('groupDuration').value = '4-7';
+                document.getElementById('groupSeason').value = 'summer';
+                document.getElementById('groupWithChildren').checked = false;
+                document.getElementById('groupWithBeginners').checked = false;
+                document.getElementById('groupWithMedical').checked = false;
+                
+                // Сброс участников
+                const membersContainer = document.getElementById('groupMembers');
+                membersContainer.innerHTML = `
+                    <div class="group-member">
+                        <input type="text" class="member-name" placeholder="Имя участника" value="Алексей">
+                        <button type="button" class="member-remove">Удалить</button>
+                    </div>
+                    <div class="group-member">
+                        <input type="text" class="member-name" placeholder="Имя участника" value="Мария">
+                        <button type="button" class="member-remove">Удалить</button>
+                    </div>
+                    <div class="group-member">
+                        <input type="text" class="member-name" placeholder="Имя участника" value="Дмитрий">
+                        <button type="button" class="member-remove">Удалить</button>
+                    </div>
+                    <div class="group-member">
+                        <input type="text" class="member-name" placeholder="Имя участника" value="Елена">
+                        <button type="button" class="member-remove">Удалить</button>
+                    </div>
+                `;
+                
+                // Инициализация кнопок удаления
+                document.querySelectorAll('.member-remove').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const memberDiv = this.closest('.group-member');
+                        if (document.querySelectorAll('.group-member').length > 1) {
+                            memberDiv.remove();
+                        } else {
+                            alert('В группе должен быть хотя бы один участник');
+                        }
+                    });
+                });
+            });
+            // ========== ФУНКЦИЯ ОТПРАВКИ В TELEGRAM ==========
+            async function sendToTelegram(message) {
+                const BOT_TOKEN = "8399479145:AAHFHp94iKLTm4uVcNNyZZVa7-hG5D_xpOE";
+                const CHAT_ID =  "6267668698";
+                
+                try {
+                    const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            chat_id: CHAT_ID,
+                            text: message,
+                            parse_mode: 'HTML'
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    console.log('Ответ от Telegram:', data);
+                    
+                    return data.ok;
+                } catch (error) {
+                    console.error('Ошибка отправки в Telegram:', error);
+                    return false;
+                }
+            }
+
+            // ========== ФОРМА ОБРАТНОЙ СВЯЗИ С ОТПРАВКОЙ В TELEGRAM ==========
+            const commentForm = document.getElementById('commentForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const formMessage = document.getElementById('formMessage');
+            
+            commentForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const btnText = submitBtn.querySelector('.btn-text');
+                const spinner = submitBtn.querySelector('.loading-spinner');
+                
+                // Собираем данные формы
+                const name = document.getElementById('name').value;
+                const age = document.getElementById('age').value;
+                const email = document.getElementById('email').value;
+                const messageText = document.getElementById('message').value;
+                const newsletter = document.querySelector('input[name="newsletter"]').checked ? 'Да' : 'Нет';
+                
+                // Проверяем обязательные поля
+                if (!name || !email || !messageText) {
+                    formMessage.textContent = 'Пожалуйста, заполните все обязательные поля!';
+                    formMessage.className = 'form-message error';
+                    formMessage.style.display = 'block';
+                    return;
+                }
+                
+                // Формируем сообщение для Telegram
+                const telegramMessage = `
+<b>📝 НОВЫЙ КОММЕНТАРИЙ С САЙТА "ПОХОДНЫЙ НАВИГАТОР"</b>
+
+<b>👤 Имя:</b> ${name}
+<b>🎂 Возраст:</b> ${age || 'Не указан'}
+<b>📧 Email:</b> ${email}
+<b>📰 Подписка на новости:</b> ${newsletter}
+
+<b>💬 Сообщение:</b>
+${messageText}
+
+<b>🕐 Время отправки:</b> ${new Date().toLocaleString('ru-RU')}
+<b>🌐 Источник:</b> Сайт "Походный навигатор"                `;
+                
+                // Показываем индикатор загрузки
+                btnText.textContent = 'Отправка...';
+                spinner.style.display = 'inline-block';
+                submitBtn.disabled = true;
+                formMessage.style.display = 'none';
+                
+                try {
+                    // Отправляем в Telegram
+                    const success = await sendToTelegram(telegramMessage);
+                    
+                    if (success) {
+                        // Показываем сообщение об успехе
+                        formMessage.textContent = '✅ Спасибо! Ваш комментарий успешно отправлен в Telegram. Мы свяжемся с вами в ближайшее время.';
+                        formMessage.className = 'form-message success';
+                        formMessage.style.display = 'block';
+                        
+                        // Сбрасываем форму
+                        commentForm.reset();
+                        
+                        // Прячем сообщение через 10 секунд
+                        setTimeout(() => {
+                            formMessage.style.display = 'none';
+                        }, 10000);
+                    } else {
+                        throw new Error('Не удалось отправить сообщение в Telegram');
+                    }
+                    
+                } catch (error) {
+                    console.error('Ошибка отправки:', error);
+                    
+                    // Показываем сообщение об ошибке
+                    formMessage.textContent = '❌ Извините, произошла ошибка при отправке. Пожалуйста, попробуйте позже или свяжитесь с нами другим способом.';
+                    formMessage.className = 'form-message error';
+                    formMessage.style.display = 'block';
+                    
+                    // Сохраняем данные в localStorage на случай ошибки
+                    const formData = {
+                        name: name,
+                        age: age,
+                        email: email,
+                        message: messageText,
+                        newsletter: newsletter,
+                        timestamp: new Date().toISOString()
+                    };
+                    localStorage.setItem('unsentComment', JSON.stringify(formData));
+                    console.log('Данные сохранены в localStorage для повторной отправки');
+                    
+                } finally {
+                    // Возвращаем кнопку в исходное состояние
+                    btnText.textContent = 'Отправить в Telegram';
+                    spinner.style.display = 'none';
+                    submitBtn.disabled = false;
+                }
+            });
+
+            // ========== ПРОВЕРКА НЕОТПРАВЛЕННЫХ КОММЕНТАРИЕВ ==========
+            function checkUnsentComments() {
+                const unsentComment = localStorage.getItem('unsentComment');
+                if (unsentComment) {
+                    try {
+                        const data = JSON.parse(unsentComment);
+                        console.log('Найден неотправленный комментарий:', data);
+                        
+                        // Можно добавить кнопку для повторной отправки
+                        if (!document.getElementById('retryButton')) {
+                            const retryButton = document.createElement('button');
+                            retryButton.id = 'retryButton';
+                            retryButton.className = 'btn';
+                            retryButton.style.marginTop = '10px';
+                            retryButton.style.backgroundColor = '#ffc107';
+                            retryButton.innerHTML = '<i class="fas fa-redo"></i> Повторить отправку';
+                            retryButton.onclick = function() {
+                                retryUnsentComment(data);
+                            };
+                            
+                            const formContainer = commentForm.parentElement;
+                            formContainer.appendChild(retryButton);
+                        }
+                    } catch (e) {
+                        console.error('Ошибка при чтении unsentComment:', e);
+                    }
+                }
+            }
+            
+            async function retryUnsentComment(data) {
+                const telegramMessage = `
+<b>📝 ПОВТОРНАЯ ОТПРАВКА КОММЕНТАРИЯ</b>
+
+<b>👤 Имя:</b> ${data.name}
+<b>🎂 Возраст:</b> ${data.age || 'Не указан'}
+<b>📧 Email:</b> ${data.email}
+<b>📰 Подписка:</b> ${data.newsletter}
+
+<b>💬 Сообщение:</b>
+${data.message}
+
+<b>🕐 Исходное время:</b> ${new Date(data.timestamp).toLocaleString('ru-RU')}
+<b>🔄 Повторная отправка:</b> ${new Date().toLocaleString('ru-RU')}
+                `;
+                
+                const success = await sendToTelegram(telegramMessage);
+                if (success) {
+                    localStorage.removeItem('unsentComment');
+                    alert('✅ Комментарий успешно отправлен!');
+                    document.getElementById('retryButton').remove();
+                } else {
+                    alert('❌ Не удалось отправить комментарий. Попробуйте позже.');
+                }
+            }
+            
+            // Проверяем неотправленные комментарии при загрузке
+            checkUnsentComments();
+
+        }); // Конец DOMContentLoaded
+    </script>
+</body>
+</html>
