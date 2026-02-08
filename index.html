@@ -2291,7 +2291,7 @@
             }
         };
 
-        // База данных группового снаряжения
+                // База данных группового снаряжения
         const groupGearDatabase = {
             commonGroup: [
                 {name: "Большая групповая палатка", info: "Палатка на 3-4 человека или несколько палат на всю группу. Учитывать количество участников.", category: "Жилье"},
@@ -2409,6 +2409,262 @@
                     {name: "Лавинное снаряжение", info: "Лавинные датчики, щупы, лопаты на всю группу.", category: "Безопасность"},
                     {name: "Система снеготаяния", info: "Для получения воды из снега.", category: "Вода"}
                 ]
+            }
+        };
+
+        // ПОЛНАЯ БАЗА ДАННЫХ СНАРЯЖЕНИЯ ДЛЯ ЛИЧНОГО ТЕСТА
+        const personalGearDatabase = {
+            // ========== ПЕШИЕ ПОХОДЫ ==========
+            hiking: {
+                basic: [
+                    {name: "Рюкзак 50-70л", info: "Вместительный рюкзак с системой поддержки спины. Выбирать по росту и объему.", category: "Основное", essential: true},
+                    {name: "Палатка 2-3 человека", info: "Легкая треккинговая палатка. Вес не более 2-2.5 кг на человека.", category: "Жилье", essential: true},
+                    {name: "Спальник", info: "Температура комфорта зависит от сезона. Весенне-осенний: до -5°C.", category: "Жилье", essential: true},
+                    {name: "Каремат/пенка", info: "Изоляция от холода земли. Толщина от 1.5 см для комфорта.", category: "Жилье", essential: true},
+                    {name: "Пенка сидушка", info: "Легкая сидушка для привалов на мокрой/холодной земле.", category: "Комфорт", essential: false},
+                    {name: "Трекинговые палки", info: "Разгружают колени на спусках, увеличивают устойчивость.", category: "Основное", essential: false}
+                ],
+                clothing: [
+                    {name: "Трекинговые ботинки", info: "С поддержкой голеностопа, мембрана Gore-Tex для водонепроницаемости.", category: "Обувь", essential: true},
+                    {name: "Термобелье (комплект)", info: "Синтетическое или шерсть мериноса. 2 комплекта: для движения и для сна.", category: "Одежда", essential: true},
+                    {name: "Флисовая кофта", info: "Средний слой для тепла. Polartec 100 или 200.", category: "Одежда", essential: true},
+                    {name: "Ветрозащитная куртка", info: "Легкая, защищает от ветра. Желательно с мембраной.", category: "Одежда", essential: true},
+                    {name: "Непромокаемые штаны", info: "На случай дождя. Должны надеваться поверх основных брюк.", category: "Одежда", essential: true},
+                    {name: "Трекинговые носки", info: "Специальные носки без швов, с усилением в ключевых местах.", category: "Одежда", essential: true},
+                    {name: "Кепка/панама", info: "Защита от солнца летом или теплая шапка в холодное время.", category: "Аксессуары", essential: true},
+                    {name: "Перчатки", info: "Тонкие трекинговые или теплые в зависимости от сезона.", category: "Одежда", essential: false},
+                    {name: "Буфф/бандана", info: "Многофункциональная вещь: защита от солнца, ветра, холода.", category: "Аксессуары", essential: false},
+                    {name: "Сменная одежда для лагеря", info: "Сухая футболка и носки для комфорта после дня пути.", category: "Одежда", essential: true}
+                ],
+                equipment: [
+                    {name: "Газовая горелка + баллон", info: "230г баллона хватает на 2-3 дня приготовления пищи на 1 человека.", category: "Кухня", essential: true},
+                    {name: "Котелок 1-1.5л", info: "Алюминиевый или титановый, с крышкой.", category: "Кухня", essential: true},
+                    {name: "Ложка-вилка (спорк)", info: "Складной или цельнолитой столовый прибор.", category: "Кухня", essential: true},
+                    {name: "Кружка/термос", info: "Нержавейка с теплоизоляцией или легкая титановая кружка.", category: "Кухня", essential: true},
+                    {name: "Складной нож/мультитул", info: "Для приготовления пищи, ремонта снаряжения.", category: "Инструменты", essential: true},
+                    {name: "Фонарик налобный", info: "Светодиодный, с запасными батарейками.", category: "Освещение", essential: true},
+                    {name: "Водонепроницаемые спички/зажигалка", info: "В герметичной упаковке.", category: "Кухня", essential: true},
+                    {name: "Водяной фильтр/таблетки", info: "Для очистки воды из природных источников.", category: "Вода", essential: true},
+                    {name: "Гидратор/фляга", info: "2-3 литра емкости на день.", category: "Вода", essential: true},
+                    {name: "Солнцезащитные очки", info: "С защитой от ультрафиолета, особенно в горах.", category: "Аксессуары", essential: true}
+                ],
+                firstaid: [
+                    {name: "Личная аптечка", info: "Пластыри, бинт, обезболивающее, антисептик, личные лекарства.", category: "Медицина", essential: true},
+                    {name: "Солнцезащитный крем SPF 30+", info: "Для защиты кожи от солнечных ожогов.", category: "Гигиена", essential: true},
+                    {name: "Гигиеническая помада", info: "С защитой от ультрафиолета.", category: "Гигиена", essential: true},
+                    {name: "Влажные салфетки", info: "Для гигиены в полевых условиях.", category: "Гигиена", essential: true},
+                    {name: "Туалетная бумага", info: "В герметичной упаковке.", category: "Гигиена", essential: true},
+                    {name: "Средство от насекомых", info: "Спрей или крем в зависимости от сезона.", category: "Медицина", essential: true},
+                    {name: "Таблетки для обеззараживания воды", info: "На случай поломки фильтра.", category: "Вода", essential: false}
+                ],
+                navigation: [
+                    {name: "Карта местности", info: "Водонепроницаемая или в герметичной упаковке.", category: "Навигация", essential: true},
+                    {name: "Компас", info: "Спортивный или туристический.", category: "Навигация", essential: true},
+                    {name: "GPS/смартфон с офлайн-картами", info: "С запасным аккумулятором.", category: "Навигация", essential: false},
+                    {name: "Часы", info: "С секундомером и будильником.", category: "Навигация", essential: true}
+                ]
+            },
+            
+            // ========== ВЕЛОСИПЕДНЫЕ ПОХОДЫ ==========
+            biking: {
+                basic: [
+                    {name: "Велосипед (туринговый/горный)", info: "Проверенный, с недавним техобслуживанием.", category: "Транспорт", essential: true},
+                    {name: "Велошлем", info: "Сертифицированный, хорошо сидящий.", category: "Безопасность", essential: true},
+                    {name: "Велосипедные перчатки", info: "Защищают ладони и улучшают сцепление.", category: "Одежда", essential: true},
+                    {name: "Велоочки", info: "Защита от ветра, пыли, насекомых.", category: "Аксессуары", essential: true},
+                    {name: "Велорюкзак 20-30л", info: "С системой вентиляции спины.", category: "Основное", essential: true},
+                    {name: "Багажник + сумки", info: "Для распределения груза на велосипеде.", category: "Транспорт", essential: true},
+                    {name: "Насос + ремкомплект", info: "Компактный насос, заплатки, монтажки.", category: "Ремонт", essential: true},
+                    {name: "Запасная камера", info: "Минимум 1-2 штуки в зависимости от продолжительности.", category: "Ремонт", essential: true},
+                    {name: "Велофары и задние фонари", info: "Для движения в темное время суток.", category: "Безопасность", essential: true}
+                ],
+                clothing: [
+                    {name: "Велоформа (майка+шорты)", info: "Специальная одежда с памперсом.", category: "Одежда", essential: true},
+                    {name: "Велотуфли", info: "Для контактных педалей или обычные кроссовки.", category: "Обувь", essential: true},
+                    {name: "Ветровка/дождевик", info: "Компактная, легко снимается.", category: "Одежда", essential: true},
+                    {name: "Велокофта/жилет", info: "На случай похолодания.", category: "Одежда", essential: true},
+                    {name: "Велоноски", info: "Тонкие, с компрессией.", category: "Одежда", essential: true},
+                    {name: "Велошапка/бандана", info: "Под шлем для тепла/защиты от пота.", category: "Аксессуары", essential: true}
+                ],
+                equipment: [
+                    {name: "Мультитул для велосипеда", info: "Набор шестигранников, отвертки для ремонта.", category: "Ремонт", essential: true},
+                    {name: "Цепь+масло", info: "Смазка для цепи, запасное звено.", category: "Ремонт", essential: true},
+                    {name: "Тросики тормозов/переключения", info: "Запасные на случай обрыва.", category: "Ремонт", essential: false},
+                    {name: "Замок для велосипеда", info: "U-образный или складной.", category: "Безопасность", essential: true},
+                    {name: "Велокомпьютер/трекер", info: "Для отслеживания маршрута и параметров.", category: "Навигация", essential: false},
+                    {name: "Держатель для телефона", info: "На руль для навигации.", category: "Навигация", essential: true},
+                    {name: "Портативный аккумулятор", info: "Для зарядки гаджетов в пути.", category: "Электроника", essential: true}
+                ]
+            },
+            
+            // ========== ВОДНЫЕ ПОХОДЫ ==========
+            water: {
+                basic: [
+                    {name: "Байдарка/каяк/катамаран", info: "В зависимости от типа сплава и опыта.", category: "Транспорт", essential: true},
+                    {name: "Весла (основное + запасное)", info: "Подходящей длины и материала.", category: "Транспорт", essential: true},
+                    {name: "Спасательный жилет", info: "Сертифицированный, правильно подобранный по размеру.", category: "Безопасность", essential: true},
+                    {name: "Каска", info: "Для сплава по порожистым рекам.", category: "Безопасность", essential: true},
+                    {name: "Гермомешки", info: "Разных размеров для снаряжения и личных вещей.", category: "Основное", essential: true},
+                    {name: "Непромокаемый рюкзак/бочка", info: "Для перевозки снаряжения между сплавами.", category: "Основное", essential: true},
+                    {name: "Спасжилет с ножом", info: "Нож для экстренного перерезания веревок.", category: "Безопасность", essential: false},
+                    {name: "Спасжилет с карабином", info: "Для крепления к судну.", category: "Безопасность", essential: false}
+                ],
+                clothing: [
+                    {name: "Гидрокостюм (мокрый/сухой)", info: "В зависимости от температуры воды.", category: "Одежда", essential: true},
+                    {name: "Неопреновая обувь", info: "Для защиты ног и сцепления со скользкими поверхностями.", category: "Обувь", essential: true},
+                    {name: "Спасательный костюм", info: "Для холодной воды (ниже 15°C).", category: "Одежда", essential: true},
+                    {name: "Гидрокуртка", info: "Для защиты от брызг и ветра.", category: "Одежда", essential: true},
+                    {name: "Термобелье", info: "Под гидрокостюм для тепла.", category: "Одежда", essential: true},
+                    {name: "Гидроштаны", info: "Дополнительная защита от воды.", category: "Одежда", essential: false},
+                    {name: "Солнцезащитная одежда", info: "Быстросохнущая, с UPF защитой.", category: "Одежда", essential: true}
+                ],
+                equipment: [
+                    {name: "Веревка для страховки", info: "10-15м плавающей веревки.", category: "Безопасность", essential: true},
+                    {name: "Ремкомплект для судна", info: "Заплатки, клей для ремонта плавсредства.", category: "Ремонт", essential: true},
+                    {name: "Насос для откачки воды", info: "Ручной или ножной.", category: "Оборудование", essential: true},
+                    {name: "Якорь/линь", info: "Для остановки судна.", category: "Оборудование", essential: false},
+                    {name: "Сигнальные средства", info: "Свисток, зеркало, фальшфейер.", category: "Безопасность", essential: true},
+                    {name: "Сухой костюм для снаряжения", info: "Для фотоаппаратов, телефонов.", category: "Оборудование", essential: true},
+                    {name: "GPS в водонепроницаемом корпусе", info: "Для навигации по воде.", category: "Навигация", essential: true}
+                ]
+            },
+            
+            // ========== ГОРНЫЕ ПОХОДЫ ==========
+            mountain: {
+                basic: [
+                    {name: "Горный рюкзак 60-80л", info: "С креплениями для снаряжения, прочный.", category: "Основное", essential: true},
+                    {name: "Палатка для высокогорья", info: "Усиленная, ветроустойчивая, с гидрофобной пропиткой.", category: "Жилье", essential: true},
+                    {name: "Спальник до -10°C/-15°C", info: "Пуховый, с высоким индексом теплозащиты.", category: "Жилье", essential: true},
+                    {name: "Каремат с высоким R-value", info: "Толщина от 3-4 см для изоляции от холодной земли.", category: "Жилье", essential: true},
+                    {name: "Кошки", info: "Для передвижения по льду и фирну.", category: "Снаряжение", essential: true},
+                    {name: "Ледоруб", info: "Длина по росту: до запястья опущенной руки.", category: "Снаряжение", essential: true},
+                    {name: "Скальные туфли", info: "Для технических участков.", category: "Обувь", essential: false},
+                    {name: "Гамаши", info: "Защита от попадания снега в обувь.", category: "Одежда", essential: true}
+                ],
+                safety: [
+                    {name: "Страховочная система", info: "Беседка или полная система.", category: "Безопасность", essential: true},
+                    {name: "Карабины (5-7 шт)", info: "Муфтованные и без муфты.", category: "Безопасность", essential: true},
+                    {name: "Оттяжки (4-6 шт)", info: "Разной длины.", category: "Безопасность", essential: true},
+                    {name: "Веревка 50-60м", info: "Диаметр 9-10мм, сухая обработка.", category: "Безопасность", essential: true},
+                    {name: "Спусковое устройство", info: "Восьмерка, реверсивное или гри-гри.", category: "Безопасность", essential: true},
+                    {name: "Жумар/кроль", info: "Для подъема по веревке.", category: "Безопасность", essential: true},
+                    {name: "Самостраховка", info: "Усы самостраховки с амортизатором.", category: "Безопасность", essential: true},
+                    {name: "Лавинный датчик/щуп/лопата", info: "Для зон с лавинной опасностью.", category: "Безопасность", essential: true}
+                ],
+                clothing: [
+                    {name: "Горные ботинки", info: "Жесткие, с возможностью крепления кошек.", category: "Обувь", essential: true},
+                    {name: "Мембранная горная куртка", info: "С капюшоном, усиленная, ветрозащитная.", category: "Одежда", essential: true},
+                    {name: "Пуховка", info: "Пуховая куртка для привалов и вечеров в лагере.", category: "Одежда", essential: true},
+                    {name: "Горные штаны", info: "Усиленные, с регулируемыми штрипками.", category: "Одежда", essential: true},
+                    {name: "Балаклава", info: "Защита лица от ветра и холода.", category: "Одежда", essential: true},
+                    {name: "Горные перчатки", info: "Теплые, с защитой от ветра и влаги.", category: "Одежда", essential: true},
+                    {name: "Очки для высокогорья", info: "С защитой 4 категории от ультрафиолета.", category: "Аксессуары", essential: true}
+                ]
+            },
+            
+            // ========== ЛЫЖНЫЕ ПОХОДЫ ==========
+            skiing: {
+                basic: [
+                    {name: "Туристические лыжи", info: "Ширина 60-80мм, с насечкой или камусом.", category: "Транспорт", essential: true},
+                    {name: "Лыжные ботинки", info: "Туристические, с манжетой.", category: "Обувь", essential: true},
+                    {name: "Лыжные палки", info: "С большими кольцами для снега.", category: "Транспорт", essential: true},
+                    {name: "Лыжные крепления", info: "С пяточным ремнем или механические.", category: "Транспорт", essential: true},
+                    {name: "Лыжная мазь", info: "Удерживающая и скользящая для разных температур.", category: "Снаряжение", essential: true},
+                    {name: "Снегоступы", info: "Для сложных участков или как запасной вариант.", category: "Транспорт", essential: false},
+                    {name: "Лавинное снаряжение", info: "Датчик, щуп, лопата - обязательно на каждого!", category: "Безопасность", essential: true},
+                    {name: "Лыжный рюкзак 40-60л", info: "С креплениями для лыж и палок.", category: "Основное", essential: true}
+                ],
+                clothing: [
+                    {name: "Горнолыжный костюм", info: "Мембранный, непромокаемый.", category: "Одежда", essential: true},
+                    {name: "Термобелье шерсть мериноса", info: "Толщина 200-250г/м².", category: "Одежда", essential: true},
+                    {name: "Пуховая куртка", info: "Для остановок и вечеров в лагере.", category: "Одежда", essential: true},
+                    {name: "Пуховые штаны", info: "Для лагеря и холодных ночевок.", category: "Одежда", essential: true},
+                    {name: "Лыжная маска/очки", info: "Двойные линзы от запотевания.", category: "Аксессуары", essential: true},
+                    {name: "Лыжная шапка", info: "Теплая, закрывающая уши.", category: "Одежда", essential: true},
+                    {name: "Лыжные перчатки/варежки", info: "Водонепроницаемые, с мембраной.", category: "Одежда", essential: true},
+                    {name: "Лыжная балаклава", info: "Защита лица от мороза и ветра.", category: "Одежда", essential: true}
+                ],
+                equipment: [
+                    {name: "Зимняя палатка", info: "4-сезонная, с печкой или без.", category: "Жилье", essential: true},
+                    {name: "Спальник до -20°C/-25°C", info: "Пуховый, с высоким индексом тепла.", category: "Жилье", essential: true},
+                    {name: "Зимний каремат", info: "R-value не менее 5.", category: "Жилье", essential: true},
+                    {name: "Печка для палатки", info: "С дымоходом, для обогрева.", category: "Жилье", essential: false},
+                    {name: "Бензиновая горелка", info: "Работает в мороз, мощная.", category: "Кухня", essential: true},
+                    {name: "Термос 1л", info: "Для горячего питья в течение дня.", category: "Кухня", essential: true},
+                    {name: "Снегоступы", info: "Для движения по глубокому снегу.", category: "Транспорт", essential: true},
+                    {name: "Лопата снежная", info: "Для копания пещер или ям.", category: "Оборудование", essential: true}
+                ]
+            }
+        };
+
+        // ФУНКЦИИ ДЛЯ ФИЛЬТРАЦИИ СНАРЯЖЕНИЯ ПО СЕЗОНУ
+        const seasonFilters = {
+            spring: {
+                add: ["Дождевик/непромокаемая куртка", "Непромокаемые штаны", "Гамаши", "Термобелье средней плотности"],
+                remove: ["Пуховая куртка", "Толстое термобелье", "Снегоступы"],
+                modify: {
+                    "Спальник": "Комфорт 0°C до -5°C",
+                    "Обувь": "Водонепроницаемые треккинговые ботинки"
+                }
+            },
+            summer: {
+                add: ["Кепка/панама", "Солнцезащитный крем", "Солнцезащитные очки", "Легкая футболка", "Шорты"],
+                remove: ["Термобелье", "Теплая шапка", "Перчатки", "Пуховая куртка"],
+                modify: {
+                    "Спальник": "Комфорт +5°C до +10°C",
+                    "Куртка": "Легкая ветровка"
+                }
+            },
+            autumn: {
+                add: ["Термобелье", "Флисовая кофта", "Теплая шапка", "Перчатки"],
+                remove: ["Шорты", "Легкая футболка", "Кепка"],
+                modify: {
+                    "Спальник": "Комфорт -5°C до -10°C",
+                    "Куртка": "Утепленная ветровка"
+                }
+            },
+            winter: {
+                add: ["Пуховая куртка", "Пуховые штаны", "Балаклава", "Термобелье максимальной плотности", "Варежки"],
+                remove: ["Кепка", "Шорты", "Легкая ветровка"],
+                modify: {
+                    "Спальник": "Комфорт -15°C до -25°C",
+                    "Обувь": "Утепленные зимние ботинки"
+                }
+            }
+        };
+
+        // ФУНКЦИИ ДЛЯ ФИЛЬТРАЦИИ ПО ПРОДОЛЖИТЕЛЬНОСТИ
+        const durationFilters = {
+            "1": {
+                remove: ["Палатка", "Спальник", "Каремат", "Газовая горелка", "Котелок"],
+                add: ["Бутерброды/снеки", "Вода 1.5-2л"],
+                modify: {
+                    "Рюкзак": "Рюкзак 20-30л"
+                }
+            },
+            "2-3": {
+                add: ["Еда на 3 дня", "Газовый баллон 230г"],
+                modify: {
+                    "Рюкзак": "Рюкзак 40-50л"
+                }
+            },
+            "4-7": {
+                add: ["Еда на 7 дней", "2 газовых баллона", "Солнечная панель для зарядки", "Запасные носки/белье"],
+                modify: {
+                    "Рюкзак": "Рюкзак 50-70л"
+                }
+            },
+            "8-14": {
+                add: ["Еда на 14 дней", "3-4 газовых баллона", "Расширенная аптечка", "Ремонтный набор", "Запасная одежда"],
+                modify: {
+                    "Рюкзак": "Рюкзак 70-90л"
+                }
+            },
+            "15+": {
+                add: ["Экспедиционные запасы еды", "Дублирование критического снаряжения", "Спутниковый телефон", "Полный медицинский комплект"],
+                modify: {
+                    "Рюкзак": "Рюкзак 90-120л"
+                }
             }
         };
 
@@ -2579,9 +2835,11 @@
                 updateProgress();
             });
 
-            // Генерация личного списка
+            // ОСНОВНАЯ ФУНКЦИЯ ГЕНЕРАЦИИ ЛИЧНОГО СПИСКА
             function generatePersonalGearList(answers) {
                 const checklist = document.getElementById('gearChecklist');
+                
+                // Переводы для отображения
                 const typeNames = {
                     hiking: 'Пеший',
                     biking: 'Велосипедный',
@@ -2606,47 +2864,202 @@
                     '15+': '15+ дней'
                 };
                 
+                // Обновляем заголовки
                 document.getElementById('hikeTitle').textContent = 
                     `${typeNames[answers.type]} поход на ${durationNames[answers.duration]} ${seasonNames[answers.season].toLowerCase()}`;
                 
                 document.getElementById('hikeDescription').textContent = 
                     `Тип: ${typeNames[answers.type]} поход | Длительность: ${durationNames[answers.duration]} | Сезон: ${seasonNames[answers.season]}`;
                 
-                // База данных личного снаряжения
-                const personalGearDB = {
-                    hiking: {
-                        basic: [
-                            {name: "Рюкзак 50-70л", info: "Вместительный рюкзак с системой поддержки спины. Выбирать по росту и объему.", category: "Основное"},
-                            {name: "Палатка 2-3 человека", info: "Легкая треккинговая палатка. Вес не более 2-2.5 кг на человека.", category: "Жилье"},
-                            {name: "Спальник", info: "Температура комфорта зависит от сезона. Весенне-осенний: до -5°C.", category: "Жилье"},
-                            {name: "Каремат/пенка", info: "Изоляция от холода земли. Толщина от 1.5 см для комфорта.", category: "Жилье"}
-                        ],
-                        clothing: [
-                            {name: "Трекинговые ботинки", info: "С поддержкой голеностопа, мембрана Gore-Tex для водонепроницаемости.", category: "Одежда"},
-                            {name: "Термобелье", info: "Синтетическое или шерсть мериноса. 2 комплекта: для движения и для сна.", category: "Одежда"},
-                            {name: "Флисовая кофта", info: "Средний слой для тепла. Polartec 100 или 200.", category: "Одежда"},
-                            {name: "Ветрозащитная куртка", info: "Легкая, защищает от ветра. Желательно с мембраной.", category: "Одежда"},
-                            {name: "Непромокаемые штаны", info: "На случай дождя. Должны надеваться поверх основных брюк.", category: "Одежда"}
-                        ]
+                // Получаем базовое снаряжение для типа похода
+                let gearList = [];
+                const baseGear = personalGearDatabase[answers.type] || personalGearDatabase.hiking;
+                
+                // Собираем все предметы из всех категорий
+                Object.keys(baseGear).forEach(category => {
+                    gearList = gearList.concat(baseGear[category]);
+                });
+                
+                // ПРИМЕНЯЕМ ФИЛЬТРЫ ПО ПРОДОЛЖИТЕЛЬНОСТИ
+                const durationFilter = durationFilters[answers.duration];
+                if (durationFilter) {
+                    // Удаляем ненужные вещи для однодневного похода
+                    if (durationFilter.remove) {
+                        gearList = gearList.filter(item => 
+                            !durationFilter.remove.some(removeItem => item.name.includes(removeItem))
+                        );
                     }
-                };
+                    
+                    // Добавляем специфичные вещи
+                    if (durationFilter.add) {
+                        durationFilter.add.forEach(itemName => {
+                            gearList.push({
+                                name: itemName,
+                                info: "Добавлено из-за продолжительности похода",
+                                category: "Специальное",
+                                essential: true
+                            });
+                        });
+                    }
+                }
                 
+                // ПРИМЕНЯЕМ ФИЛЬТРЫ ПО СЕЗОНУ
+                const seasonFilter = seasonFilters[answers.season];
+                if (seasonFilter) {
+                    // Добавляем сезонные вещи
+                    if (seasonFilter.add) {
+                        seasonFilter.add.forEach(itemName => {
+                            gearList.push({
+                                name: itemName,
+                                info: "Сезонное снаряжение",
+                                category: "Сезонное",
+                                essential: true
+                            });
+                        });
+                    }
+                    
+                    // Удаляем ненужные для сезона вещи
+                    if (seasonFilter.remove) {
+                        gearList = gearList.filter(item => 
+                            !seasonFilter.remove.some(removeItem => item.name.includes(removeItem))
+                        );
+                    }
+                }
+                
+                // ПРИМЕНЯЕМ ДОПОЛНИТЕЛЬНЫЕ ОПЦИИ
+                if (answers.advanced.withChildren) {
+                    gearList.push({
+                        name: "Детская аптечка",
+                        info: "Специальные средства для детей",
+                        category: "Для детей",
+                        essential: true
+                    });
+                    gearList.push({
+                        name: "Детская спальник/одежда",
+                        info: "Теплая одежда и спальник для ребенка",
+                        category: "Для детей",
+                        essential: true
+                    });
+                }
+                
+                if (answers.advanced.withDog) {
+                    gearList.push({
+                        name: "Снаряжение для собаки",
+                        info: "Миска, корм, поводок, аптечка для собаки",
+                        category: "Для собаки",
+                        essential: true
+                    });
+                    gearList.push({
+                        name: "Спальное место для собаки",
+                        info: "Коврик или подстилка для собаки",
+                        category: "Для собаки",
+                        essential: true
+                    });
+                }
+                
+                if (answers.advanced.firstAidExtended) {
+                    gearList = gearList.filter(item => !item.name.includes("Личная аптечка"));
+                    gearList.push({
+                        name: "Расширенная аптечка",
+                        info: "Полный набор медикаментов и перевязочных материалов",
+                        category: "Медицина",
+                        essential: true
+                    });
+                }
+                
+                if (answers.advanced.weatherRain) {
+                    gearList.push({
+                        name: "Дополнительный дождевик",
+                        info: "Запасной дождевик на случай сильного дождя",
+                        category: "Защита от дождя",
+                        essential: true
+                    });
+                    gearList.push({
+                        name: "Гермомешки для документов",
+                        info: "Защита документов и денег от влаги",
+                        category: "Защита",
+                        essential: true
+                    });
+                }
+                
+                if (answers.advanced.weatherCold) {
+                    gearList.push({
+                        name: "Дополнительный термос",
+                        info: "Еще один термос для горячего питья",
+                        category: "Тепло",
+                        essential: false
+                    });
+                    gearList.push({
+                        name: "Химические грелки",
+                        info: "Одноразовые грелки для рук и ног",
+                        category: "Тепло",
+                        essential: false
+                    });
+                }
+                
+                if (answers.advanced.weatherHot) {
+                    gearList.push({
+                        name: "Дополнительная вода",
+                        info: "+1-2 литра воды на день",
+                        category: "Вода",
+                        essential: true
+                    });
+                    gearList.push({
+                        name: "Электролитные таблетки",
+                        info: "Для восстановления солевого баланса",
+                        category: "Медицина",
+                        essential: false
+                    });
+                }
+                
+                // Применяем уровень комфорта
+                if (answers.advanced.comfortLevel === 'high') {
+                    gearList.push({
+                        name: "Надувная подушка",
+                        info: "Для комфортного сна",
+                        category: "Комфорт",
+                        essential: false
+                    });
+                    gearList.push({
+                        name: "Складной стульчик",
+                        info: "Легкий складной стул для лагеря",
+                        category: "Комфорт",
+                        essential: false
+                    });
+                    gearList.push({
+                        name: "Коврик для палатки",
+                        info: "Дополнительный коврик для комфорта",
+                        category: "Комфорт",
+                        essential: false
+                    });
+                }
+                
+                // Группируем по категориям
+                const categorizedGear = {};
+                gearList.forEach(item => {
+                    if (!categorizedGear[item.category]) {
+                        categorizedGear[item.category] = [];
+                    }
+                    categorizedGear[item.category].push(item);
+                });
+                
+                // Генерируем HTML
                 let gearListHTML = '';
-                const gearCategories = personalGearDB[answers.type] || personalGearDB.hiking;
                 
-                Object.keys(gearCategories).forEach(category => {
-                    const items = gearCategories[category];
+                Object.keys(categorizedGear).forEach(category => {
+                    const items = categorizedGear[category];
                     gearListHTML += `
                         <div class="checklist-category">
-                            <h4>${category === 'basic' ? 'Основное снаряжение' : 'Одежда'} (${items.length})</h4>
+                            <h4>${category} (${items.length})</h4>
                             <div>`;
                     
                     items.forEach((item, index) => {
                         const itemId = `personal-gear-${category}-${index}`;
+                        const essentialMark = item.essential ? '<span style="color: #e74c3c; margin-right: 5px;">★</span>' : '';
                         gearListHTML += `
                             <div class="checklist-item">
                                 <input type="checkbox" id="${itemId}" data-category="${category}">
-                                <span class="item-name tooltip">${item.name}<span class="tooltip-text">${item.info}</span></span>
+                                <span class="item-name tooltip">${essentialMark}${item.name}<span class="tooltip-text">${item.info}</span></span>
                                 <span class="item-info tooltip">ℹ️<span class="tooltip-text">${item.info}</span></span>
                             </div>
                         `;
@@ -2717,13 +3130,58 @@
             });
 
             document.getElementById('saveList').addEventListener('click', function() {
-                alert('Прогресс сохранен в локальном хранилище браузера!');
+                const packedItems = document.querySelectorAll('#gearChecklist input[type="checkbox"]:checked').length;
+                const totalItems = document.querySelectorAll('#gearChecklist input[type="checkbox"]').length;
+                
                 localStorage.setItem('personalGearList', JSON.stringify({
                     answers: quizAnswers,
-                    packedItems: document.querySelectorAll('#gearChecklist input[type="checkbox"]:checked').length,
-                    totalItems: document.querySelectorAll('#gearChecklist input[type="checkbox"]').length
+                    packedItems: packedItems,
+                    totalItems: totalItems,
+                    timestamp: new Date().toISOString(),
+                    listTitle: document.getElementById('hikeTitle').textContent
                 }));
+                
+                alert('✅ Список сохранен! Вы можете закрыть страницу и вернуться позже - ваш прогресс сохранится.');
             });
+
+            // Проверяем сохраненный список при загрузке
+            const savedList = localStorage.getItem('personalGearList');
+            if (savedList) {
+                try {
+                    const data = JSON.parse(savedList);
+                    if (confirm('У вас есть сохраненный список снаряжения. Хотите его загрузить?')) {
+                        quizAnswers = data.answers;
+                        
+                        // Устанавливаем значения в форме
+                        document.querySelectorAll('.quiz-option').forEach(option => {
+                            if (option.getAttribute('data-value') === quizAnswers.type) {
+                                option.classList.add('selected');
+                            }
+                        });
+                        
+                        // Показываем последний шаг
+                        steps[currentStep].classList.remove('active');
+                        currentStep = 3;
+                        steps[currentStep].classList.add('active');
+                        updateProgress();
+                        
+                        // Генерируем список
+                        generatePersonalGearList(quizAnswers);
+                        
+                        // Отмечаем сохраненные галочки
+                        setTimeout(() => {
+                            const checkboxes = document.querySelectorAll('#gearChecklist input[type="checkbox"]');
+                            const savedPacked = data.packedItems || 0;
+                            for (let i = 0; i < savedPacked && i < checkboxes.length; i++) {
+                                checkboxes[i].checked = true;
+                            }
+                            updatePersonalChecklistStats();
+                        }, 100);
+                    }
+                } catch (e) {
+                    console.error('Ошибка загрузки сохраненного списка:', e);
+                }
+            }
 
             // ========== ГРУППОВОЙ ТЕСТ ==========
             const groupSteps = document.querySelectorAll('.group-step');
@@ -2866,6 +3324,31 @@
                     allGroupGear = [...allGroupGear, ...groupGearDatabase.groupSeason[groupAnswers.groupSeason]];
                 }
                 
+                // Добавляем спец. снаряжение
+                if (groupAnswers.groupSpecial.withChildren) {
+                    allGroupGear.push({
+                        name: "Детское групповое снаряжение",
+                        info: "Общие игрушки, игры, безопасные места в лагере",
+                        category: "Для детей"
+                    });
+                }
+                
+                if (groupAnswers.groupSpecial.withBeginners) {
+                    allGroupGear.push({
+                        name: "Обучающие материалы для новичков",
+                        info: "Инструкции, простые задачи для новичков",
+                        category: "Обучение"
+                    });
+                }
+                
+                if (groupAnswers.groupSpecial.withMedical) {
+                    allGroupGear.push({
+                        name: "Специальная медицинская аптечка",
+                        info: "Лекарства и оборудование для участников с особенностями",
+                        category: "Медицина"
+                    });
+                }
+                
                 // Группируем по категориям
                 const categorizedGear = {};
                 allGroupGear.forEach(item => {
@@ -2951,6 +3434,31 @@
                 
                 if (groupGearDatabase.groupSeason && groupGearDatabase.groupSeason[groupAnswers.groupSeason]) {
                     allGroupGear = [...allGroupGear, ...groupGearDatabase.groupSeason[groupAnswers.groupSeason]];
+                }
+                
+                // Добавляем спец. снаряжение
+                if (groupAnswers.groupSpecial.withChildren) {
+                    allGroupGear.push({
+                        name: "Детское групповое снаряжение",
+                        info: "Общие игрушки, игры, безопасные места в лагере",
+                        category: "Для детей"
+                    });
+                }
+                
+                if (groupAnswers.groupSpecial.withBeginners) {
+                    allGroupGear.push({
+                        name: "Обучающие материалы для новичков",
+                        info: "Инструкции, простые задачи для новичков",
+                        category: "Обучение"
+                    });
+                }
+                
+                if (groupAnswers.groupSpecial.withMedical) {
+                    allGroupGear.push({
+                        name: "Специальная медицинская аптечка",
+                        info: "Лекарства и оборудование для участников с особенностями",
+                        category: "Медицина"
+                    });
                 }
                 
                 // Группируем по категориям
@@ -3057,12 +3565,6 @@
                     // Демо-режим: показываем сообщение вместо отправки
                     alert('В демо-режиме сообщение не отправляется. Вот текст для отправки:\n\n' + message);
                     
-                    // В реальном приложении здесь будет вызов sendToTelegram(message)
-                    // const success = await sendToTelegram(message);
-                    // if (success) {
-                    //     alert('План успешно отправлен в Telegram!');
-                    // }
-                    
                 } catch (error) {
                     console.error('Ошибка:', error);
                     alert('Произошла ошибка при формировании плана.');
@@ -3118,7 +3620,11 @@
                         }
                     });
                 });
+                
+                // Сброс списка снаряжения
+                document.getElementById('groupChecklist').innerHTML = '';
             });
+
             // ========== ФУНКЦИЯ ОТПРАВКИ В TELEGRAM ==========
             async function sendToTelegram(message) {
                 const BOT_TOKEN = "8399479145:AAHFHp94iKLTm4uVcNNyZZVa7-hG5D_xpOE";
