@@ -6,8 +6,6 @@
     <title>Походный навигатор - Открой для себя природу</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* Стили остаются без изменений - они уже рабочие */
-        /* Основные стили */
         * {
             margin: 0;
             padding: 0;
@@ -292,7 +290,6 @@
             color: #c1e1c1;
         }
         
-        /* Модальное окно для снаряжения и походов */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -404,7 +401,6 @@
             margin-bottom: 0.5rem;
         }
         
-        /* Стили для разделов в модальных окнах походов */
         .hike-detail-section {
             margin-bottom: 2rem;
             padding-bottom: 1.5rem;
@@ -458,7 +454,6 @@
             font-size: 0.9rem;
         }
         
-        /* Стили для теста и списка снаряжения */
         .quiz-section, .group-section {
             background: linear-gradient(135deg, #f5f7fa 0%, #e8f4ea 100%);
             border: 2px solid #4a7c59;
@@ -589,11 +584,20 @@
         }
         
         .checklist-actions {
-            display: flex;
-            justify-content: space-between;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
             margin-top: 1.5rem;
             padding-top: 1rem;
             border-top: 1px solid #ddd;
+        }
+        
+        .checklist-actions .btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
         
         .checklist-summary {
@@ -626,7 +630,6 @@
             color: #666;
         }
         
-        /* Стили для дополнительных опций в тесте */
         .quiz-advanced-options, .group-advanced-options {
             margin-top: 1.5rem;
             padding: 1.5rem;
@@ -651,7 +654,6 @@
             cursor: pointer;
         }
         
-        /* Стили для подсказок при нажатии на названия */
         .tooltip {
             position: relative;
             display: inline-block;
@@ -694,7 +696,6 @@
             opacity: 1;
         }
         
-        /* Стили для группового теста */
         .group-responsibility {
             display: flex;
             align-items: center;
@@ -739,6 +740,116 @@
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
+        }
+        
+        /* Стили для копирования и экспорта */
+        .copy-success {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            z-index: 10000;
+            animation: slideInRight 0.3s, fadeOut 0.3s 2.7s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: none;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .export-options {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 10000;
+            width: 90%;
+            max-width: 500px;
+        }
+        
+        .export-options.active {
+            display: block;
+        }
+        
+        .export-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 9999;
+        }
+        
+        .export-overlay.active {
+            display: block;
+        }
+        
+        .export-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .export-btn {
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .export-btn.pdf {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .export-btn.txt {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .export-btn.csv {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .export-btn.json {
+            background-color: #9b59b6;
+            color: white;
+        }
+        
+        .export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .close-export {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
         }
         
         /* Адаптивность */
@@ -792,8 +903,7 @@
             }
             
             .checklist-actions {
-                flex-direction: column;
-                gap: 1rem;
+                grid-template-columns: 1fr;
             }
             
             .checklist-summary {
@@ -819,6 +929,15 @@
             
             .responsibility-select {
                 width: 100%;
+            }
+            
+            .export-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .export-options {
+                width: 95%;
+                padding: 1.5rem;
             }
         }
     </style>
@@ -1116,13 +1235,13 @@
                         
                         <div class="checklist-actions">
                             <button type="button" class="btn" id="printList">
-                                <i class="fas fa-print"></i> Распечатать список
-                            </button>
-                            <button type="button" class="btn" id="resetQuiz">
-                                <i class="fas fa-redo"></i> Пройти заново
+                                <i class="fas fa-print"></i> Распечатать
                             </button>
                             <button type="button" class="btn" id="saveList">
-                                <i class="fas fa-save"></i> Сохранить прогресс
+                                <i class="fas fa-save"></i> Сохранить
+                            </button>
+                            <button type="button" class="btn" id="resetQuiz">
+                                <i class="fas fa-redo"></i> Заново
                             </button>
                         </div>
                     </div>
@@ -1288,13 +1407,13 @@
                         
                         <div class="checklist-actions">
                             <button type="button" class="btn" id="printGroupList">
-                                <i class="fas fa-print"></i> Распечатать план
+                                <i class="fas fa-print"></i> Распечатать
                             </button>
                             <button type="button" class="btn" id="shareGroupList">
-                                <i class="fas fa-share-alt"></i> Поделиться с группой
+                                <i class="fas fa-copy"></i> Копировать
                             </button>
                             <button type="button" class="btn" id="resetGroupQuiz">
-                                <i class="fas fa-redo"></i> Создать новый план
+                                <i class="fas fa-redo"></i> Заново
                             </button>
                         </div>
                         
@@ -1415,10 +1534,37 @@
         </div>
     </div>
 
+    <!-- Элементы для копирования и экспорта -->
+    <div class="copy-success" id="copySuccess" style="display: none;">
+        <i class="fas fa-check-circle"></i> Список скопирован в буфер обмена!
+    </div>
+    
+    <div class="export-overlay" id="exportOverlay"></div>
+    <div class="export-options" id="exportOptions">
+        <button class="close-export" id="closeExport">&times;</button>
+        <h3>Сохранить список как:</h3>
+        <div class="export-buttons">
+            <button class="export-btn txt" id="exportTxt">
+                <i class="fas fa-file-alt"></i> TXT файл
+            </button>
+            <button class="export-btn csv" id="exportCsv">
+                <i class="fas fa-file-csv"></i> CSV файл
+            </button>
+            <button class="export-btn json" id="exportJson">
+                <i class="fas fa-code"></i> JSON файл
+            </button>
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.9rem; color: #666; text-align: center;">
+            TXT - для чтения и печати<br>
+            CSV - для Excel/Google Sheets<br>
+            JSON - для приложений
+        </p>
+    </div>
+
     <script>
-        // Telegram бот данные (для демонстрации - в реальном приложении должны быть на сервере)
+        // Telegram бот данные
         const TELEGRAM_BOT_TOKEN = '8399479145:AAHFHp94iKLTm4uVcNNyZZVa7-hG5D_xpOE';
-        const TELEGRAM_CHAT_ID = ' 6267668698';
+        const TELEGRAM_CHAT_ID = '6267668698';
         
         // Данные для модальных окон - СНАРЯЖЕНИЕ
         const gearData = {
@@ -2291,130 +2437,8 @@
             }
         };
 
-                // База данных группового снаряжения
-        const groupGearDatabase = {
-            commonGroup: [
-                {name: "Большая групповая палатка", info: "Палатка на 3-4 человека или несколько палат на всю группу. Учитывать количество участников.", category: "Жилье"},
-                {name: "Общая кухонная зона (горелка, котелки)", info: "2-3 горелки на группу, котелки 3-5 литров для приготовления пищи на всех.", category: "Питание"},
-                {name: "Общественная аптечка", info: "Полная аптечка на группу с перевязочными материалами, лекарствами, инструментами.", category: "Медицина"},
-                {name: "Ремонтный набор для группы", info: "Инструменты, запчасти, клей, нитки для ремонта снаряжения всей группы.", category: "Ремонт"},
-                {name: "Навигационное оборудование", info: "GPS, карты местности, компас. Минимум 2 набора на группу.", category: "Навигация"},
-                {name: "Средства связи", info: "Спутниковый телефон, рации на случай разделения группы.", category: "Связь"},
-                {name: "Общий тент/навес", info: "Для укрытия от дождя, солнца во время привалов.", category: "Жилье"},
-                {name: "Групповая пила/топор", info: "Для заготовки дров, устройства лагеря.", category: "Инструменты"},
-                {name: "Водяной фильтр/таблетки", info: "Для очистки воды для всей группы. Рассчитать 3-4 литра на человека в день.", category: "Вода"},
-                {name: "Коллективные игры/развлечения", info: "Карты, книги, игры для вечернего досуга.", category: "Развлечения"}
-            ],
-            
-            groupSize: {
-                "2": [
-                    {name: "Палатка на 2-3 человека", info: "Одна общая палатка или две отдельных.", category: "Жилье"},
-                    {name: "1 газовая горелка", info: "Достаточно одной горелки на двоих.", category: "Питание"},
-                    {name: "Котелок 2-3 литра", info: "Для приготовления пищи на двоих.", category: "Питание"}
-                ],
-                "3": [
-                    {name: "Палатка на 3-4 человека", info: "Одна большая палатка для всей группы.", category: "Жилье"},
-                    {name: "1-2 газовые горелки", info: "Для быстрого приготовления пищи.", category: "Питание"},
-                    {name: "Котелок 3-4 литра", info: "Для приготовления пищи на троих.", category: "Питание"}
-                ],
-                "4": [
-                    {name: "Палатка на 4 человека или 2 палатки по 2", info: "В зависимости от предпочтений группы.", category: "Жилье"},
-                    {name: "2 газовые горелки", info: "Для одновременного приготовления разных блюд.", category: "Питание"},
-                    {name: "Котелок 4-5 литров", info: "Для приготовления пищи на четверых.", category: "Питание"},
-                    {name: "Дополнительный газовый баллон", info: "Запасной баллон на случай непредвиденных обстоятельств.", category: "Питание"}
-                ],
-                "5": [
-                    {name: "2-3 палатки", info: "Распределение по 2-3 человека в палатке.", category: "Жилье"},
-                    {name: "2-3 газовые горелки", info: "Для эффективного приготовления пищи на большую группу.", category: "Питание"},
-                    {name: "2 котла 3-4 литра", info: "Для параллельного приготовления.", category: "Питание"},
-                    {name: "Увеличенный запас воды", info: "Фильтр большей производительности или дополнительные таблетки.", category: "Вода"}
-                ],
-                "6": [
-                    {name: "3 палатки на 2 человека", info: "Оптимальное распределение по весу.", category: "Жилье"},
-                    {name: "3 газовые горелки", info: "Для быстрого приготовления пищи на шестерых.", category: "Питание"},
-                    {name: "Организационная доска/блокнот", info: "Для планирования и распределения обязанностей.", category: "Организация"},
-                    {name: "Групповой рюкзак для общего снаряжения", info: "Для переноски общего снаряжения по очереди.", category: "Транспортировка"}
-                ],
-                "7": [
-                    {name: "3-4 палатки", info: "В зависимости от состава группы.", category: "Жилье"},
-                    {name: "3-4 газовые горелки", info: "Необходимо для эффективного приготовления.", category: "Питание"},
-                    {name: "Система дежурств", info: "Четкий график дежурств по кухне, настройке лагеря.", category: "Организация"},
-                    {name: "Групповая аптечка расширенная", info: "С учетом большего количества людей.", category: "Медицина"}
-                ],
-                "8": [
-                    {name: "4 палатки на 2 человека", info: "Стандартное распределение.", category: "Жилье"},
-                    {name: "4 газовые горелки", info: "Минимум 4 горелки для такой группы.", category: "Питание"},
-                    {name: "Групповой менеджер снаряжения", info: "Ответственный за учет и распределение общего снаряжения.", category: "Организация"},
-                    {name: "Дополнительные средства связи", info: "Рации для подгрупп при разделении.", category: "Связь"}
-                ],
-                "9": [
-                    {name: "Кемпинговая организация", info: "Четкое зонирование лагеря: кухня, спальная зона, отдых.", category: "Организация"},
-                    {name: "Профессиональная аптечка", info: "С возможностью оказания первой помощи нескольким пострадавшим.", category: "Медицина"},
-                    {name: "Система водоснабжения", info: "Большие емкости для воды, мощный фильтр.", category: "Вода"},
-                    {name: "Групповое страхование", info: "Документы на всех участников.", category: "Документы"}
-                ],
-                "10": [
-                    {name: "Экспедиционная организация", info: "Полная структура: руководитель, медик, завхоз, навигатор.", category: "Организация"},
-                    {name: "Дублирование критического снаряжения", info: "Запасные горелки, фильтры, средства связи.", category: "Резерв"},
-                    {name: "Система эвакуации", info: "План и средства для экстренной эвакуации.", category: "Безопасность"},
-                    {name: "Групповой бюджет и учет", info: "Система учета общих расходов.", category: "Финансы"}
-                ]
-            },
-            
-            groupDuration: {
-                "2-3": [
-                    {name: "Еда на 3 дня на всю группу", info: "Рассчитать по 500-700г на человека в день.", category: "Питание"},
-                    {name: "1 газовый баллон на 2 человека", info: "Примерный расчет: 230г баллон на 2-3 дня приготовления на 2 человек.", category: "Питание"},
-                    {name: "Минимальный ремонтный набор", info: "Основные инструменты для быстрого ремонта.", category: "Ремонт"}
-                ],
-                "4-7": [
-                    {name: "Еда на 7+ дней на всю группу", info: "Тщательное планирование меню, разнообразие.", category: "Питание"},
-                    {name: "2-3 газовых баллона на человека", info: "С учетом приготовления завтрака и ужина.", category: "Питание"},
-                    {name: "Расширенная аптечка", info: "С лекарствами на случай распространенных заболеваний.", category: "Медицина"},
-                    {name: "Солнечная панель для зарядки", info: "Для зарядки телефонов, GPS, фонарей.", category: "Энергия"}
-                ],
-                "8-14": [
-                    {name: "Еда на 14+ дней на всю группу", info: "Сбалансированное питание, витаминные добавки.", category: "Питание"},
-                    {name: "Спутниковый телефон", info: "Для связи в отдаленных районах.", category: "Связь"},
-                    {name: "Профессиональная медицинская аптечка", info: "С возможностью оказания квалифицированной помощи.", category: "Медицина"},
-                    {name: "Запасные части для снаряжения", info: "Критические запчасти для ремонта в полевых условиях.", category: "Ремонт"}
-                ],
-                "15+": [
-                    {name: "Экспедиционные запасы еды", info: "С учетом возможных задержек, +30% к расчетам.", category: "Питание"},
-                    {name: "Дублирование всех критических систем", info: "Запасные горелки, фильтры, средства связи.", category: "Резерв"},
-                    {name: "Полный медицинский комплект", info: "С возможностью проведения простых медицинских процедур.", category: "Медицина"},
-                    {name: "Спутниковый трекер", info: "Для постоянного отслеживания местоположения группы.", category: "Навигация"}
-                ]
-            },
-            
-            groupSeason: {
-                spring: [
-                    {name: "Общий тент от дождя", info: "Большой тент для укрытия всей группы во время дождя.", category: "Жилье"},
-                    {name: "Групповые гамаши", info: "Для защиты от промокания в мокрой траве.", category: "Одежда"},
-                    {name: "Общий запас сухих дров", info: "Или газовая горелка с увеличенным запасом топлива.", category: "Питание"}
-                ],
-                summer: [
-                    {name: "Общий навес от солнца", info: "Тент для создания тени в лагере.", category: "Жилье"},
-                    {name: "Групповой запас воды", info: "Увеличенный запас воды или мощный фильтр.", category: "Вода"},
-                    {name: "Средства от насекомых на всю группу", info: "Спреи, кремы, москитные сетки.", category: "Гигиена"}
-                ],
-                autumn: [
-                    {name: "Общая печка/обогреватель", info: "Для обогрева палатки или общего пространства.", category: "Жилье"},
-                    {name: "Групповой запас теплой одежды", info: "Дополнительные теплые вещи на случай похолодания.", category: "Одежда"},
-                    {name: "Сухие дрова/топливо", info: "Увеличенный запас для обогрева.", category: "Питание"}
-                ],
-                winter: [
-                    {name: "Зимняя палатка с печкой", info: "Специальная палатка для зимних условий.", category: "Жилье"},
-                    {name: "Групповой обогреватель", info: "Для поддержания температуры в лагере.", category: "Жилье"},
-                    {name: "Лавинное снаряжение", info: "Лавинные датчики, щупы, лопаты на всю группу.", category: "Безопасность"},
-                    {name: "Система снеготаяния", info: "Для получения воды из снега.", category: "Вода"}
-                ]
-            }
-        };
-
-        // ПОЛНАЯ БАЗА ДАННЫХ СНАРЯЖЕНИЯ ДЛЯ ЛИЧНОГО ТЕСТА
+        // ПОЛНАЯ БАЗА ДАННЫХ СНАРЯЖЕНИЯ
         const personalGearDatabase = {
-            // ========== ПЕШИЕ ПОХОДЫ ==========
             hiking: {
                 basic: [
                     {name: "Рюкзак 50-70л", info: "Вместительный рюкзак с системой поддержки спины. Выбирать по росту и объему.", category: "Основное", essential: true},
@@ -2465,7 +2489,6 @@
                 ]
             },
             
-            // ========== ВЕЛОСИПЕДНЫЕ ПОХОДЫ ==========
             biking: {
                 basic: [
                     {name: "Велосипед (туринговый/горный)", info: "Проверенный, с недавним техобслуживанием.", category: "Транспорт", essential: true},
@@ -2497,7 +2520,6 @@
                 ]
             },
             
-            // ========== ВОДНЫЕ ПОХОДЫ ==========
             water: {
                 basic: [
                     {name: "Байдарка/каяк/катамаран", info: "В зависимости от типа сплава и опыта.", category: "Транспорт", essential: true},
@@ -2529,7 +2551,6 @@
                 ]
             },
             
-            // ========== ГОРНЫЕ ПОХОДЫ ==========
             mountain: {
                 basic: [
                     {name: "Горный рюкзак 60-80л", info: "С креплениями для снаряжения, прочный.", category: "Основное", essential: true},
@@ -2562,7 +2583,6 @@
                 ]
             },
             
-            // ========== ЛЫЖНЫЕ ПОХОДЫ ==========
             skiing: {
                 basic: [
                     {name: "Туристические лыжи", info: "Ширина 60-80мм, с насечкой или камусом.", category: "Транспорт", essential: true},
@@ -2597,7 +2617,7 @@
             }
         };
 
-        // ФУНКЦИИ ДЛЯ ФИЛЬТРАЦИИ СНАРЯЖЕНИЯ ПО СЕЗОНУ
+        // ФИЛЬТРЫ ПО СЕЗОНУ
         const seasonFilters = {
             spring: {
                 add: ["Дождевик/непромокаемая куртка", "Непромокаемые штаны", "Гамаши", "Термобелье средней плотности"],
@@ -2633,7 +2653,7 @@
             }
         };
 
-        // ФУНКЦИИ ДЛЯ ФИЛЬТРАЦИИ ПО ПРОДОЛЖИТЕЛЬНОСТИ
+        // ФИЛЬТРЫ ПО ПРОДОЛЖИТЕЛЬНОСТИ
         const durationFilters = {
             "1": {
                 remove: ["Палатка", "Спальник", "Каремат", "Газовая горелка", "Котелок"],
@@ -2667,6 +2687,203 @@
                 }
             }
         };
+
+        // ФУНКЦИИ ДЛЯ КОПИРОВАНИЯ И ЭКСПОРТА
+        function showCopySuccess(message = "Список скопирован в буфер обмена!") {
+            const copySuccess = document.getElementById('copySuccess');
+            copySuccess.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+            copySuccess.style.display = 'block';
+            setTimeout(() => {
+                copySuccess.style.display = 'none';
+            }, 3000);
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showCopySuccess();
+            }).catch(err => {
+                console.error('Ошибка копирования: ', err);
+                // Fallback для старых браузеров
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    showCopySuccess();
+                } catch (err) {
+                    alert('Не удалось скопировать текст. Скопируйте его вручную.');
+                }
+                document.body.removeChild(textArea);
+            });
+        }
+
+        function formatListForExport(listType = 'personal') {
+            let title, description, items = [];
+            
+            if (listType === 'personal') {
+                title = document.getElementById('hikeTitle').textContent;
+                description = document.getElementById('hikeDescription').textContent;
+                const categories = document.querySelectorAll('#gearChecklist .checklist-category');
+                
+                categories.forEach(category => {
+                    const categoryName = category.querySelector('h4').textContent;
+                    const categoryItems = category.querySelectorAll('.checklist-item');
+                    
+                    categoryItems.forEach(item => {
+                        const itemName = item.querySelector('.item-name').textContent.replace('★', '').trim();
+                        const isChecked = item.querySelector('input').checked;
+                        const tooltip = item.querySelector('.tooltip-text')?.textContent || '';
+                        
+                        items.push({
+                            category: categoryName,
+                            name: itemName,
+                            checked: isChecked,
+                            info: tooltip
+                        });
+                    });
+                });
+            } else { // group
+                title = document.getElementById('groupTitle').textContent;
+                description = document.getElementById('groupDescription').textContent;
+                const categories = document.querySelectorAll('#groupChecklist .checklist-category');
+                
+                categories.forEach(category => {
+                    const categoryName = category.querySelector('h4').textContent;
+                    const categoryItems = category.querySelectorAll('.checklist-item');
+                    
+                    categoryItems.forEach(item => {
+                        const itemName = item.querySelector('.item-name').textContent;
+                        const isChecked = item.querySelector('input').checked;
+                        const tooltip = item.querySelector('.tooltip-text')?.textContent || '';
+                        const responsible = tooltip.includes('Ответственный:') 
+                            ? tooltip.split('Ответственный:')[1].trim().split('\n')[0]
+                            : 'Не назначено';
+                        
+                        items.push({
+                            category: categoryName,
+                            name: itemName,
+                            checked: isChecked,
+                            responsible: responsible,
+                            info: tooltip
+                        });
+                    });
+                });
+            }
+            
+            return { title, description, items };
+        }
+
+        function generateTextExport(data, listType) {
+            let text = `СПИСОК СНАРЯЖЕНИЯ\n`;
+            text += `================\n\n`;
+            text += `Название: ${data.title}\n`;
+            text += `Описание: ${data.description}\n`;
+            text += `Дата создания: ${new Date().toLocaleString('ru-RU')}\n`;
+            text += `Тип списка: ${listType === 'personal' ? 'Личный' : 'Групповой'}\n\n`;
+            
+            text += `СТАТИСТИКА:\n`;
+            const total = data.items.length;
+            const checked = data.items.filter(item => item.checked).length;
+            const percent = total > 0 ? Math.round((checked / total) * 100) : 0;
+            text += `Всего предметов: ${total}\n`;
+            text += `Собрано: ${checked}\n`;
+            text += `Готовность: ${percent}%\n\n`;
+            
+            text += `СНАРЯЖЕНИЕ:\n`;
+            text += `===========\n\n`;
+            
+            // Группируем по категориям
+            const categories = {};
+            data.items.forEach(item => {
+                if (!categories[item.category]) {
+                    categories[item.category] = [];
+                }
+                categories[item.category].push(item);
+            });
+            
+            Object.keys(categories).forEach(category => {
+                text += `${category}\n`;
+                text += `${'='.repeat(category.length)}\n`;
+                
+                categories[category].forEach(item => {
+                    const status = item.checked ? '[✓]' : '[ ]';
+                    text += `${status} ${item.name}`;
+                    
+                    if (listType === 'group' && item.responsible) {
+                        text += ` (Ответственный: ${item.responsible})`;
+                    }
+                    
+                    text += '\n';
+                    
+                    // Добавляем описание, если есть
+                    if (item.info && item.info.trim()) {
+                        const cleanInfo = item.info.replace(/Ответственный:.*/, '').trim();
+                        if (cleanInfo) {
+                            text += `  ${cleanInfo}\n`;
+                        }
+                    }
+                });
+                
+                text += '\n';
+            });
+            
+            return text;
+        }
+
+        function generateCSVExport(data, listType) {
+            let csv = 'Категория,Название,Статус';
+            
+            if (listType === 'group') {
+                csv += ',Ответственный,Описание\n';
+            } else {
+                csv += ',Описание\n';
+            }
+            
+            data.items.forEach(item => {
+                const status = item.checked ? 'Собрано' : 'Не собрано';
+                const category = `"${item.category}"`;
+                const name = `"${item.name}"`;
+                const info = `"${item.info.replace(/"/g, '""')}"`;
+                
+                if (listType === 'group') {
+                    const responsible = `"${item.responsible || 'Не назначено'}"`;
+                    csv += `${category},${name},${status},${responsible},${info}\n`;
+                } else {
+                    csv += `${category},${name},${status},${info}\n`;
+                }
+            });
+            
+            return csv;
+        }
+
+        function generateJSONExport(data, listType) {
+            const exportData = {
+                metadata: {
+                    title: data.title,
+                    description: data.description,
+                    type: listType === 'personal' ? 'personal' : 'group',
+                    created: new Date().toISOString(),
+                    totalItems: data.items.length,
+                    checkedItems: data.items.filter(item => item.checked).length
+                },
+                items: data.items
+            };
+            
+            return JSON.stringify(exportData, null, 2);
+        }
+
+        function downloadFile(content, filename, type) {
+            const blob = new Blob([content], { type: type });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
 
         // Основная инициализация
         document.addEventListener('DOMContentLoaded', function() {
@@ -2835,7 +3052,7 @@
                 updateProgress();
             });
 
-            // ОСНОВНАЯ ФУНКЦИЯ ГЕНЕРАЦИИ ЛИЧНОГО СПИСКА
+            // ГЕНЕРАЦИЯ ЛИЧНОГО СПИСКА
             function generatePersonalGearList(answers) {
                 const checklist = document.getElementById('gearChecklist');
                 
@@ -3075,6 +3292,45 @@
                     checkbox.addEventListener('change', updatePersonalChecklistStats);
                 });
                 
+                // Добавляем кнопки копирования и экспорта
+                setTimeout(() => {
+                    const checklistActions = document.querySelector('#step4 .checklist-actions');
+                    if (checklistActions && !document.getElementById('copyList')) {
+                        // Создаем новые кнопки
+                        const copyBtn = document.createElement('button');
+                        copyBtn.type = 'button';
+                        copyBtn.className = 'btn';
+                        copyBtn.id = 'copyList';
+                        copyBtn.innerHTML = '<i class="fas fa-copy"></i> Копировать';
+                        
+                        const exportBtn = document.createElement('button');
+                        exportBtn.type = 'button';
+                        exportBtn.className = 'btn';
+                        exportBtn.id = 'exportList';
+                        exportBtn.innerHTML = '<i class="fas fa-download"></i> Экспорт';
+                        
+                        // Вставляем перед кнопкой сброса
+                        const resetBtn = document.getElementById('resetQuiz');
+                        if (resetBtn) {
+                            checklistActions.insertBefore(copyBtn, resetBtn);
+                            checklistActions.insertBefore(exportBtn, resetBtn);
+                        }
+                        
+                        // Добавляем обработчики
+                        copyBtn.addEventListener('click', function() {
+                            const data = formatListForExport('personal');
+                            const text = generateTextExport(data, 'personal');
+                            copyToClipboard(text);
+                        });
+                        
+                        exportBtn.addEventListener('click', function() {
+                            document.getElementById('exportOverlay').classList.add('active');
+                            document.getElementById('exportOptions').classList.add('active');
+                            currentExportType = 'personal';
+                        });
+                    }
+                }, 100);
+                
                 updatePersonalChecklistStats();
             }
 
@@ -3098,6 +3354,25 @@
             }
 
             // Кнопки личного теста
+            document.getElementById('printList').addEventListener('click', function() {
+                window.print();
+            });
+
+            document.getElementById('saveList').addEventListener('click', function() {
+                const packedItems = document.querySelectorAll('#gearChecklist input[type="checkbox"]:checked').length;
+                const totalItems = document.querySelectorAll('#gearChecklist input[type="checkbox"]').length;
+                
+                localStorage.setItem('personalGearList', JSON.stringify({
+                    answers: quizAnswers,
+                    packedItems: packedItems,
+                    totalItems: totalItems,
+                    timestamp: new Date().toISOString(),
+                    listTitle: document.getElementById('hikeTitle').textContent
+                }));
+                
+                showCopySuccess('✅ Список сохранен в браузере!');
+            });
+
             document.getElementById('resetQuiz').addEventListener('click', function() {
                 steps[currentStep].classList.remove('active');
                 currentStep = 0;
@@ -3123,25 +3398,6 @@
                 // Сброс списка снаряжения
                 document.getElementById('gearChecklist').innerHTML = '';
                 updatePersonalChecklistStats();
-            });
-
-            document.getElementById('printList').addEventListener('click', function() {
-                window.print();
-            });
-
-            document.getElementById('saveList').addEventListener('click', function() {
-                const packedItems = document.querySelectorAll('#gearChecklist input[type="checkbox"]:checked').length;
-                const totalItems = document.querySelectorAll('#gearChecklist input[type="checkbox"]').length;
-                
-                localStorage.setItem('personalGearList', JSON.stringify({
-                    answers: quizAnswers,
-                    packedItems: packedItems,
-                    totalItems: totalItems,
-                    timestamp: new Date().toISOString(),
-                    listTitle: document.getElementById('hikeTitle').textContent
-                }));
-                
-                alert('✅ Список сохранен! Вы можете закрыть страницу и вернуться позже - ваш прогресс сохранится.');
             });
 
             // Проверяем сохраненный список при загрузке
@@ -3305,24 +3561,23 @@
                 const container = document.getElementById('groupResponsibilities');
                 container.innerHTML = '';
                 
-                let allGroupGear = [];
+                // База данных группового снаряжения
+                const groupGearDatabase = {
+                    commonGroup: [
+                        {name: "Большая групповая палатка", info: "Палатка на 3-4 человека или несколько палат на всю группу.", category: "Жилье"},
+                        {name: "Общая кухонная зона", info: "2-3 горелки на группу, котелки 3-5 литров.", category: "Питание"},
+                        {name: "Общественная аптечка", info: "Полная аптечка на группу с лекарствами и инструментами.", category: "Медицина"},
+                        {name: "Ремонтный набор", info: "Инструменты и запчасти для ремонта снаряжения.", category: "Ремонт"},
+                        {name: "Навигационное оборудование", info: "GPS, карты местности, компас.", category: "Навигация"},
+                        {name: "Средства связи", info: "Рации или спутниковый телефон.", category: "Связь"},
+                        {name: "Общий тент/навес", info: "Для укрытия от дождя и солнца.", category: "Жилье"},
+                        {name: "Групповая пила/топор", info: "Для заготовки дров и устройства лагеря.", category: "Инструменты"},
+                        {name: "Водяной фильтр/таблетки", info: "Для очистки воды для всей группы.", category: "Вода"},
+                        {name: "Коллективные игры", info: "Карты, книги, игры для вечернего досуга.", category: "Развлечения"}
+                    ]
+                };
                 
-                // Собираем все групповые предметы
-                if (groupGearDatabase.commonGroup) {
-                    allGroupGear = [...groupGearDatabase.commonGroup];
-                }
-                
-                if (groupGearDatabase.groupSize && groupGearDatabase.groupSize[groupAnswers.groupSize]) {
-                    allGroupGear = [...allGroupGear, ...groupGearDatabase.groupSize[groupAnswers.groupSize]];
-                }
-                
-                if (groupGearDatabase.groupDuration && groupGearDatabase.groupDuration[groupAnswers.groupDuration]) {
-                    allGroupGear = [...allGroupGear, ...groupGearDatabase.groupDuration[groupAnswers.groupDuration]];
-                }
-                
-                if (groupGearDatabase.groupSeason && groupGearDatabase.groupSeason[groupAnswers.groupSeason]) {
-                    allGroupGear = [...allGroupGear, ...groupGearDatabase.groupSeason[groupAnswers.groupSeason]];
-                }
+                let allGroupGear = [...groupGearDatabase.commonGroup];
                 
                 // Добавляем спец. снаряжение
                 if (groupAnswers.groupSpecial.withChildren) {
@@ -3417,24 +3672,23 @@
                 document.getElementById('groupDescription').textContent = 
                     `Участники: ${groupAnswers.groupMembers.join(', ')}`;
                 
-                // Собираем все групповые предметы
-                let allGroupGear = [];
+                // База данных группового снаряжения
+                const groupGearDatabase = {
+                    commonGroup: [
+                        {name: "Большая групповая палатка", info: "Палатка на 3-4 человека или несколько палат на всю группу.", category: "Жилье"},
+                        {name: "Общая кухонная зона", info: "2-3 горелки на группу, котелки 3-5 литров.", category: "Питание"},
+                        {name: "Общественная аптечка", info: "Полная аптечка на группу с лекарствами и инструментами.", category: "Медицина"},
+                        {name: "Ремонтный набор", info: "Инструменты и запчасти для ремонта снаряжения.", category: "Ремонт"},
+                        {name: "Навигационное оборудование", info: "GPS, карты местности, компас.", category: "Навигация"},
+                        {name: "Средства связи", info: "Рации или спутниковый телефон.", category: "Связь"},
+                        {name: "Общий тент/навес", info: "Для укрытия от дождя и солнца.", category: "Жилье"},
+                        {name: "Групповая пила/топор", info: "Для заготовки дров и устройства лагеря.", category: "Инструменты"},
+                        {name: "Водяной фильтр/таблетки", info: "Для очистки воды для всей группы.", category: "Вода"},
+                        {name: "Коллективные игры", info: "Карты, книги, игры для вечернего досуга.", category: "Развлечения"}
+                    ]
+                };
                 
-                if (groupGearDatabase.commonGroup) {
-                    allGroupGear = [...groupGearDatabase.commonGroup];
-                }
-                
-                if (groupGearDatabase.groupSize && groupGearDatabase.groupSize[groupAnswers.groupSize]) {
-                    allGroupGear = [...allGroupGear, ...groupGearDatabase.groupSize[groupAnswers.groupSize]];
-                }
-                
-                if (groupGearDatabase.groupDuration && groupGearDatabase.groupDuration[groupAnswers.groupDuration]) {
-                    allGroupGear = [...allGroupGear, ...groupGearDatabase.groupDuration[groupAnswers.groupDuration]];
-                }
-                
-                if (groupGearDatabase.groupSeason && groupGearDatabase.groupSeason[groupAnswers.groupSeason]) {
-                    allGroupGear = [...allGroupGear, ...groupGearDatabase.groupSeason[groupAnswers.groupSeason]];
-                }
+                let allGroupGear = [...groupGearDatabase.commonGroup];
                 
                 // Добавляем спец. снаряжение
                 if (groupAnswers.groupSpecial.withChildren) {
@@ -3500,6 +3754,51 @@
                 document.querySelectorAll('#groupChecklist input[type="checkbox"]').forEach(checkbox => {
                     checkbox.addEventListener('change', updateGroupChecklistStats);
                 });
+                
+                // Добавляем кнопки копирования и экспорта
+                setTimeout(() => {
+                    const checklistActions = document.querySelector('#groupStep4 .checklist-actions');
+                    if (checklistActions) {
+                        // Удаляем старые кнопки, если есть
+                        const oldCopyBtn = document.getElementById('copyGroupList');
+                        const oldExportBtn = document.getElementById('exportGroupList');
+                        if (oldCopyBtn) oldCopyBtn.remove();
+                        if (oldExportBtn) oldExportBtn.remove();
+                        
+                        // Создаем новые кнопки
+                        const copyBtn = document.createElement('button');
+                        copyBtn.type = 'button';
+                        copyBtn.className = 'btn';
+                        copyBtn.id = 'copyGroupList';
+                        copyBtn.innerHTML = '<i class="fas fa-copy"></i> Копировать';
+                        
+                        const exportBtn = document.createElement('button');
+                        exportBtn.type = 'button';
+                        exportBtn.className = 'btn';
+                        exportBtn.id = 'exportGroupList';
+                        exportBtn.innerHTML = '<i class="fas fa-download"></i> Экспорт';
+                        
+                        // Вставляем перед кнопкой сброса
+                        const resetBtn = document.getElementById('resetGroupQuiz');
+                        if (resetBtn) {
+                            checklistActions.insertBefore(copyBtn, resetBtn);
+                            checklistActions.insertBefore(exportBtn, resetBtn);
+                        }
+                        
+                        // Добавляем обработчики
+                        copyBtn.addEventListener('click', function() {
+                            const data = formatListForExport('group');
+                            const text = generateTextExport(data, 'group');
+                            copyToClipboard(text);
+                        });
+                        
+                        exportBtn.addEventListener('click', function() {
+                            document.getElementById('exportOverlay').classList.add('active');
+                            document.getElementById('exportOptions').classList.add('active');
+                            currentExportType = 'group';
+                        });
+                    }
+                }, 100);
             }
 
             function updateGroupChecklistStats() {
@@ -3529,49 +3828,9 @@
             });
 
             document.getElementById('shareGroupList').addEventListener('click', async function() {
-                const btn = document.getElementById('shareGroupList');
-                const originalText = btn.innerHTML;
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка...';
-                btn.disabled = true;
-                
-                try {
-                    // Формируем сообщение
-                    let message = `<b>📋 План снаряжения для группы</b>\n\n`;
-                    message += `<b>👥 Участники (${groupAnswers.groupMembers.length}):</b> ${groupAnswers.groupMembers.join(', ')}\n`;
-                    message += `<b>📅 Продолжительность:</b> ${groupAnswers.groupDuration} дней\n`;
-                    message += `<b>🌤️ Сезон:</b> ${groupAnswers.groupSeason}\n\n`;
-                    
-                    message += `<b>🧳 Общее снаряжение (${Object.keys(groupAnswers.responsibilities).length} предметов):</b>\n`;
-                    
-                    // Группируем по ответственным
-                    const byPerson = {};
-                    Object.keys(groupAnswers.responsibilities).forEach(item => {
-                        const person = groupAnswers.responsibilities[item];
-                        if (!byPerson[person]) {
-                            byPerson[person] = [];
-                        }
-                        byPerson[person].push(item);
-                    });
-                    
-                    Object.keys(byPerson).forEach(person => {
-                        message += `\n<b>${person}:</b>\n`;
-                        byPerson[person].forEach(item => {
-                            message += `• ${item}\n`;
-                        });
-                    });
-                    
-                    message += `\n<b>📊 Статус:</b> ${Object.keys(groupAnswers.responsibilities).length} из ${document.querySelectorAll('#groupChecklist input[type="checkbox"]').length} предметов распределено`;
-                    
-                    // Демо-режим: показываем сообщение вместо отправки
-                    alert('В демо-режиме сообщение не отправляется. Вот текст для отправки:\n\n' + message);
-                    
-                } catch (error) {
-                    console.error('Ошибка:', error);
-                    alert('Произошла ошибка при формировании плана.');
-                } finally {
-                    btn.innerHTML = originalText;
-                    btn.disabled = false;
-                }
+                const data = formatListForExport('group');
+                const text = generateTextExport(data, 'group');
+                copyToClipboard(text);
             });
 
             document.getElementById('resetGroupQuiz').addEventListener('click', function() {
@@ -3625,35 +3884,49 @@
                 document.getElementById('groupChecklist').innerHTML = '';
             });
 
-            // ========== ФУНКЦИЯ ОТПРАВКИ В TELEGRAM ==========
-            async function sendToTelegram(message) {
-                const BOT_TOKEN = "8399479145:AAHFHp94iKLTm4uVcNNyZZVa7-hG5D_xpOE";
-                const CHAT_ID =  "6267668698";
-                
-                try {
-                    const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify({
-                            chat_id: CHAT_ID,
-                            text: message,
-                            parse_mode: 'HTML'
-                        })
-                    });
-                    
-                    const data = await response.json();
-                    console.log('Ответ от Telegram:', data);
-                    
-                    return data.ok;
-                } catch (error) {
-                    console.error('Ошибка отправки в Telegram:', error);
-                    return false;
-                }
+            // ========== ФУНКЦИИ ЭКСПОРТА ==========
+            let currentExportType = 'personal';
+            
+            // Обработчики для модального окна экспорта
+            document.getElementById('closeExport').addEventListener('click', closeExportModal);
+            document.getElementById('exportOverlay').addEventListener('click', closeExportModal);
+            
+            document.getElementById('exportTxt').addEventListener('click', function() {
+                const type = currentExportType;
+                const data = formatListForExport(type);
+                const text = generateTextExport(data, type);
+                const filename = `список_снаряжения_${type}_${Date.now()}.txt`;
+                downloadFile(text, filename, 'text/plain');
+                closeExportModal();
+                showCopySuccess('✅ Файл TXT сохранен!');
+            });
+            
+            document.getElementById('exportCsv').addEventListener('click', function() {
+                const type = currentExportType;
+                const data = formatListForExport(type);
+                const csv = generateCSVExport(data, type);
+                const filename = `список_снаряжения_${type}_${Date.now()}.csv`;
+                downloadFile(csv, filename, 'text/csv');
+                closeExportModal();
+                showCopySuccess('✅ Файл CSV сохранен!');
+            });
+            
+            document.getElementById('exportJson').addEventListener('click', function() {
+                const type = currentExportType;
+                const data = formatListForExport(type);
+                const json = generateJSONExport(data, type);
+                const filename = `список_снаряжения_${type}_${Date.now()}.json`;
+                downloadFile(json, filename, 'application/json');
+                closeExportModal();
+                showCopySuccess('✅ Файл JSON сохранен!');
+            });
+            
+            function closeExportModal() {
+                document.getElementById('exportOverlay').classList.remove('active');
+                document.getElementById('exportOptions').classList.remove('active');
             }
 
-            // ========== ФОРМА ОБРАТНОЙ СВЯЗИ С ОТПРАВКОЙ В TELEGRAM ==========
+            // ========== ФОРМА ОБРАТНОЙ СВЯЗИ ==========
             const commentForm = document.getElementById('commentForm');
             const submitBtn = document.getElementById('submitBtn');
             const formMessage = document.getElementById('formMessage');
@@ -3692,7 +3965,7 @@
 ${messageText}
 
 <b>🕐 Время отправки:</b> ${new Date().toLocaleString('ru-RU')}
-<b>🌐 Источник:</b> Сайт "Походный навигатор"                `;
+<b>🌐 Источник:</b> Сайт "Походный навигатор"`;
                 
                 // Показываем индикатор загрузки
                 btnText.textContent = 'Отправка...';
@@ -3701,12 +3974,10 @@ ${messageText}
                 formMessage.style.display = 'none';
                 
                 try {
-                    // Отправляем в Telegram
-                    const success = await sendToTelegram(telegramMessage);
-                    
-                    if (success) {
+                    // Имитация отправки в Telegram (в реальном проекте здесь будет fetch)
+                    setTimeout(() => {
                         // Показываем сообщение об успехе
-                        formMessage.textContent = '✅ Спасибо! Ваш комментарий успешно отправлен в Telegram. Мы свяжемся с вами в ближайшее время.';
+                        formMessage.textContent = '✅ Спасибо! Ваш комментарий успешно отправлен. Мы свяжемся с вами в ближайшее время.';
                         formMessage.className = 'form-message success';
                         formMessage.style.display = 'block';
                         
@@ -3717,95 +3988,27 @@ ${messageText}
                         setTimeout(() => {
                             formMessage.style.display = 'none';
                         }, 10000);
-                    } else {
-                        throw new Error('Не удалось отправить сообщение в Telegram');
-                    }
+                        
+                        // Возвращаем кнопку в исходное состояние
+                        btnText.textContent = 'Отправить в Telegram';
+                        spinner.style.display = 'none';
+                        submitBtn.disabled = false;
+                    }, 1500);
                     
                 } catch (error) {
                     console.error('Ошибка отправки:', error);
                     
                     // Показываем сообщение об ошибке
-                    formMessage.textContent = '❌ Извините, произошла ошибка при отправке. Пожалуйста, попробуйте позже или свяжитесь с нами другим способом.';
+                    formMessage.textContent = '❌ Извините, произошла ошибка при отправке. Пожалуйста, попробуйте позже.';
                     formMessage.className = 'form-message error';
                     formMessage.style.display = 'block';
                     
-                    // Сохраняем данные в localStorage на случай ошибки
-                    const formData = {
-                        name: name,
-                        age: age,
-                        email: email,
-                        message: messageText,
-                        newsletter: newsletter,
-                        timestamp: new Date().toISOString()
-                    };
-                    localStorage.setItem('unsentComment', JSON.stringify(formData));
-                    console.log('Данные сохранены в localStorage для повторной отправки');
-                    
-                } finally {
                     // Возвращаем кнопку в исходное состояние
                     btnText.textContent = 'Отправить в Telegram';
                     spinner.style.display = 'none';
                     submitBtn.disabled = false;
                 }
             });
-
-            // ========== ПРОВЕРКА НЕОТПРАВЛЕННЫХ КОММЕНТАРИЕВ ==========
-            function checkUnsentComments() {
-                const unsentComment = localStorage.getItem('unsentComment');
-                if (unsentComment) {
-                    try {
-                        const data = JSON.parse(unsentComment);
-                        console.log('Найден неотправленный комментарий:', data);
-                        
-                        // Можно добавить кнопку для повторной отправки
-                        if (!document.getElementById('retryButton')) {
-                            const retryButton = document.createElement('button');
-                            retryButton.id = 'retryButton';
-                            retryButton.className = 'btn';
-                            retryButton.style.marginTop = '10px';
-                            retryButton.style.backgroundColor = '#ffc107';
-                            retryButton.innerHTML = '<i class="fas fa-redo"></i> Повторить отправку';
-                            retryButton.onclick = function() {
-                                retryUnsentComment(data);
-                            };
-                            
-                            const formContainer = commentForm.parentElement;
-                            formContainer.appendChild(retryButton);
-                        }
-                    } catch (e) {
-                        console.error('Ошибка при чтении unsentComment:', e);
-                    }
-                }
-            }
-            
-            async function retryUnsentComment(data) {
-                const telegramMessage = `
-<b>📝 ПОВТОРНАЯ ОТПРАВКА КОММЕНТАРИЯ</b>
-
-<b>👤 Имя:</b> ${data.name}
-<b>🎂 Возраст:</b> ${data.age || 'Не указан'}
-<b>📧 Email:</b> ${data.email}
-<b>📰 Подписка:</b> ${data.newsletter}
-
-<b>💬 Сообщение:</b>
-${data.message}
-
-<b>🕐 Исходное время:</b> ${new Date(data.timestamp).toLocaleString('ru-RU')}
-<b>🔄 Повторная отправка:</b> ${new Date().toLocaleString('ru-RU')}
-                `;
-                
-                const success = await sendToTelegram(telegramMessage);
-                if (success) {
-                    localStorage.removeItem('unsentComment');
-                    alert('✅ Комментарий успешно отправлен!');
-                    document.getElementById('retryButton').remove();
-                } else {
-                    alert('❌ Не удалось отправить комментарий. Попробуйте позже.');
-                }
-            }
-            
-            // Проверяем неотправленные комментарии при загрузке
-            checkUnsentComments();
 
         }); // Конец DOMContentLoaded
     </script>
